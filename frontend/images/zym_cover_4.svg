@@ -1,0 +1,20 @@
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="zc4_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f4a22"/>
+      <stop offset="0.5" stop-color="#c8a065"/>
+      <stop offset="1" stop-color="#8a6134"/>
+    </linearGradient>
+    <radialGradient id="zc4_glow" cx="0.4" cy="0.3" r="0.5">
+      <stop offset="0" stop-color="#f4e0b0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f4e0b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#zc4_bg)"/>
+  <rect width="64" height="64" fill="url(#zc4_glow)"/>
+  <path d="M14 64q4-16 18-18 14 2 18 18z" fill="#3f2a12"/>
+  <ellipse cx="32" cy="28" rx="12" ry="15" fill="#e8cf9f"/>
+  <path d="M20 26q0-13 12-13t12 13q-3-7-12-6-9-1-12 6z" fill="#2f1e0c"/>
+  <text x="8" y="57" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="7" fill="#f8ecd2" letter-spacing="1">我好想你</text>
+</svg>

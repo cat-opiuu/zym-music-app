@@ -1,0 +1,15 @@
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="zc3_bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#f7f7f7"/>
+      <stop offset="1" stop-color="#dcdcdc"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#zc3_bg)"/>
+  <text x="6" y="19" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a">BINGBIAN</text>
+  <text x="6" y="34" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="bold" fill="#c2352c">病变</text>
+  <text x="6" y="46" font-family="Arial,Helvetica,sans-serif" font-size="5" fill="#9a9a9a">BINGBIAN BING</text>
+  <rect x="43" y="38" width="15" height="15" rx="2" fill="#ececec"/>
+  <path d="M46 50l4.5-8 4.5 8z" fill="#c9c9c9"/>
+</svg>

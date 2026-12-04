@@ -1,0 +1,161 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #eef1f6;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_menu-page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  min-height: 820px;
+  overflow: hidden;
+  background: #f7f8fc;
+}
+
+/* ============ 左侧缩小的首页 ============ */
+.zym_menu-mini {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50px;
+  overflow: hidden;
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.zym_menu-mini iframe {
+  width: 480px;
+  height: 100%;
+  border: 0;
+  transform: scale(0.10417, 1);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+/* ============ 右侧菜单面板 ============ */
+.zym_menu-panel {
+  position: absolute;
+  left: 50px;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 18px 40px 24px;
+  background: linear-gradient(90deg, rgba(38, 50, 80, 0.05) 0, rgba(38, 50, 80, 0) 80px), #f7f8fc;
+  box-shadow: -8px 0 18px rgba(40, 55, 80, 0.05);
+  overflow-y: auto;
+}
+
+/* 顶部四个圆形入口 */
+.zym_menu-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  flex: none;
+}
+
+.zym_menu-action {
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.zym_menu-action-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(40, 55, 80, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2f2f33;
+}
+
+.zym_menu-action-circle svg { width: 24px; height: 24px; }
+
+/* 分隔线 */
+.zym_menu-divider {
+  flex: none;
+  height: 1px;
+  background: #ededf5;
+  margin: 10px 25px 10px 6px;
+}
+
+.zym_menu-actions + .zym_menu-divider { margin-top: 47px; }
+
+.zym_menu-list + .zym_menu-divider { margin-top: 0; }
+
+/* 菜单列表 */
+.zym_menu-list {
+  list-style: none;
+  padding: 2px 0;
+  flex: none;
+}
+
+.zym_menu-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 57px;
+  padding: 0 25px;
+  font-size: 18px;
+  color: #2b2b2b;
+  cursor: pointer;
+}
+
+.zym_menu-row:active { background: rgba(0, 0, 0, 0.02); }
+
+.zym_menu-row svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: #56565c;
+}
+
+.zym_menu-row-hint {
+  margin-left: auto;
+  font-size: 14px;
+  color: #a9a9b2;
+  white-space: nowrap;
+}
+
+.zym_menu-list--second .zym_menu-row { height: 57px; }
+
+/* 立即登录 */
+.zym_menu-login {
+  flex: none;
+  margin-top: auto;
+  height: 62px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(40, 55, 80, 0.06);
+  color: #2f6bf6;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}

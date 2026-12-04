@@ -1,0 +1,9 @@
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <circle cx="60" cy="45" r="7" fill="#ffffff" stroke="none"/>
+    <path d="M48 33a17 17 0 0 0 0 24M72 33a17 17 0 0 1 0 24" stroke-width="3" opacity="0.9"/>
+    <path d="M38 23a31 31 0 0 0 0 44M82 23a31 31 0 0 1 0 44" stroke-width="3" opacity="0.55"/>
+    <path d="M28 13a45 45 0 0 0 0 64M92 13a45 45 0 0 1 0 64" stroke-width="3" opacity="0.3"/>
+  </g>
+</svg>

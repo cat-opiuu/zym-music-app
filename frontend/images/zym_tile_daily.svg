@@ -1,0 +1,21 @@
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="zd_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1114"/>
+      <stop offset="0.45" stop-color="#75302c"/>
+      <stop offset="0.75" stop-color="#3a1717"/>
+      <stop offset="1" stop-color="#140a0c"/>
+    </linearGradient>
+    <radialGradient id="zd_glow" cx="0.58" cy="0.42" r="0.42">
+      <stop offset="0" stop-color="#d97a4e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#d97a4e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" fill="url(#zd_bg)"/>
+  <circle cx="70" cy="52" r="40" fill="url(#zd_glow)"/>
+  <path d="M76 44q-12 6-12 18t10 18v16h12V80q10-6 10-18t-12-18z" fill="#241110" opacity="0.9"/>
+  <path d="M64 30q14-8 26 2t6 26" stroke="#1b0d0d" stroke-width="6" fill="none" opacity="0.75"/>
+  <text x="14" y="26" font-family="'Songti SC','SimSun',serif" font-size="13" letter-spacing="3" fill="#f2e8de">爱情转移</text>
+  <text x="14" y="108" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="8" letter-spacing="2" fill="#cfa796">陈奕迅</text>
+</svg>

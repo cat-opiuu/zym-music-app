@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+  <defs>
+    <linearGradient id="zym_ph_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde4f0"/>
+      <stop offset="0.55" stop-color="#fbd0e5"/>
+      <stop offset="1" stop-color="#f4aecf"/>
+    </linearGradient>
+    <linearGradient id="zym_ph_band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff97c1"/>
+      <stop offset="1" stop-color="#d83976"/>
+    </linearGradient>
+    <linearGradient id="zym_ph_cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9ecd"/>
+      <stop offset="0.5" stop-color="#f268a5"/>
+      <stop offset="1" stop-color="#cf3972"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="120" fill="url(#zym_ph_bg)"/>
+  <circle cx="126" cy="16" r="32" fill="#ffffff" opacity="0.16"/>
+  <circle cx="26" cy="104" r="38" fill="#ff8ebd" opacity="0.35"/>
+  <path d="M10 26c26-18 76-24 120-14" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.18"/>
+  <g transform="translate(80 60) rotate(-14)">
+    <path d="M-38 10c0-24 17-40 38-40s38 16 38 40" fill="none" stroke="url(#zym_ph_band)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-38 10c0-24 17-40 38-40s38 16 38 40" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <rect x="-51" y="2" width="25" height="40" rx="12" fill="url(#zym_ph_cup)" transform="rotate(-9)"/>
+    <rect x="26" y="2" width="25" height="40" rx="12" fill="url(#zym_ph_cup)" transform="rotate(9)"/>
+    <rect x="-46" y="11" width="7" height="22" rx="3.5" fill="#ffffff" opacity="0.55"/>
+    <rect x="30" y="11" width="5" height="18" rx="2.5" fill="#ffffff" opacity="0.35"/>
+  </g>
+</svg>
