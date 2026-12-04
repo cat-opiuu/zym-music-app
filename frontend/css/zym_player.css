@@ -1,0 +1,300 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #6f727b;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_player {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  background: #8f929b;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============ 背景图 ============ */
+.zym_cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 480px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.zym_cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zym_cover-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(143, 146, 155, 0) 66%,
+    rgba(143, 146, 155, 0.22) 78%,
+    rgba(143, 146, 155, 0.62) 88%,
+    rgba(143, 146, 155, 0.95) 97%,
+    #8f929b 100%);
+}
+
+/* ============ 顶部工具栏 ============ */
+.zym_player-top {
+  position: relative;
+  z-index: 3;
+  height: 58px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: #ffffff;
+}
+
+.zym_top-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.zym_top-right { margin-left: auto; gap: 18px; }
+
+.zym_top-btn {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgba(30, 40, 60, 0.25));
+}
+
+.zym_top-btn svg { width: 24px; height: 24px; }
+
+.zym_page-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zym_page-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.zym_page-dot--active {
+  width: 15px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ============ 内容区 ============ */
+.zym_player-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 30px 34px;
+}
+
+/* 歌词 */
+.zym_lyrics {
+  margin-top: auto;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.zym_lyric {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.42);
+  letter-spacing: 0.5px;
+}
+
+.zym_lyric--active {
+  font-size: 24px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+/* 歌曲信息 */
+.zym_song-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.zym_song-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  text-shadow: 0 1px 4px rgba(40, 45, 60, 0.18);
+}
+
+.zym_song-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 12px;
+}
+
+.zym_stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.zym_stat svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.95;
+}
+
+.zym_stat--btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.zym_stat--btn.zym_stat--active { color: #ff5b5b; }
+
+/* 标签 */
+.zym_tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.zym_artist {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-right: 4px;
+}
+
+.zym_tag {
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 进度条 */
+.zym_progress { margin-top: 26px; }
+
+.zym_progress-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.zym_progress-fill {
+  position: relative;
+  width: 3.4%;
+  height: 100%;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.zym_progress-dot {
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(30, 35, 50, 0.25);
+}
+
+.zym_progress-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.5px;
+}
+
+/* 播放控制 */
+.zym_controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding: 0 4px;
+}
+
+.zym_ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.zym_ctrl svg {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 1px 3px rgba(30, 35, 50, 0.2));
+}
+
+.zym_ctrl--small svg { width: 24px; height: 24px; }
+
+.zym_ctrl--play svg { width: 36px; height: 36px; }
+
+/* 上滑提示 */
+.zym_swipe {
+  margin-top: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.zym_swipe svg { width: 13px; height: 13px; }

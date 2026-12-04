@@ -1,0 +1,16 @@
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="zc1_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0e0e0"/>
+      <stop offset="0.6" stop-color="#a3a3a3"/>
+      <stop offset="1" stop-color="#6a6a6a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#zc1_bg)"/>
+  <path d="M14 64q3-16 18-18 15 2 18 18z" fill="#242424"/>
+  <ellipse cx="32" cy="30" rx="13" ry="16" fill="#e2d5c8"/>
+  <path d="M19 27q0-15 13-15t13 15q-3-8-13-7-10-1-13 7z" fill="#1b1b1b"/>
+  <path d="M24 30q3-3 6 0M37 30q3-3 6 0" stroke="#4f4f4f" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M28 39q4 2 8 0" stroke="#9a8171" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</svg>
