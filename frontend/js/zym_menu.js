@@ -43,7 +43,16 @@ function zym_bindMenuEvents() {
   const zym_loginBtn = document.getElementById('zym_login_btn');
   if (zym_loginBtn) {
     zym_loginBtn.addEventListener('click', () => {
-      console.log('[zym] 点击立即登录');
+      if (localStorage.getItem('zym_user')) {
+        console.log('[zym] 当前已登录');
+        if (window.confirm('确定退出登录吗？')) {
+          localStorage.removeItem('zym_user');
+          window.location.reload();
+        }
+        return;
+      }
+      console.log('[zym] 点击立即登录，跳转登录页');
+      window.location.href = 'zym_login.html';
     });
   }
 }

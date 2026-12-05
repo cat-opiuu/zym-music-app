@@ -1,0 +1,403 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_search-page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ============ 顶部搜索栏 ============ */
+.zym_search-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 15px 4px;
+  background: #ffffff;
+}
+
+.zym_search-ai {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.zym_search-ai svg { width: 42px; height: 42px; display: block; }
+
+.zym_search-ai-badge {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 11px;
+  line-height: 12px;
+  font-style: italic;
+  font-weight: 800;
+  color: #8ab9f7;
+  -webkit-text-stroke: 1.2px #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.zym_search-box {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 18px;
+  background: #f1f2f7;
+}
+
+.zym_search-mag { width: 17px; height: 17px; flex: none; color: #8f96a3; }
+
+.zym_search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 16px;
+  color: #222222;
+}
+
+.zym_search-input::placeholder { color: #868c96; }
+
+.zym_search-input::-webkit-search-cancel-button { display: none; }
+
+.zym_search-hot {
+  flex: none;
+  font-size: 13px;
+  color: #b8bdc6;
+  white-space: nowrap;
+}
+
+.zym_search-cancel {
+  flex: none;
+  border: 0;
+  background: none;
+  margin-top: 7px;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 22px;
+  color: #1b1b1b;
+  cursor: pointer;
+}
+
+/* ============ 快捷入口 ============ */
+.zym_search-quick {
+  display: flex;
+  padding: 0;
+}
+
+.zym_search-quick-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 18px;
+  color: #222222;
+  cursor: pointer;
+}
+
+.zym_search-quick-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zym_search-quick-icon svg { width: 32px; height: 32px; }
+
+/* ============ 区块 ============ */
+.zym_search-section { padding: 0 15px; margin-top: 8px; }
+
+.zym_search-section + .zym_search-section { margin-top: 14px; }
+
+.zym_search-head { display: flex; align-items: center; justify-content: space-between; }
+
+.zym_search-title {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: 0.2px;
+}
+
+.zym_search-trash {
+  border: 0;
+  background: none;
+  padding: 2px;
+  color: #4d4d4d;
+  cursor: pointer;
+}
+
+.zym_search-trash svg { width: 19px; height: 19px; }
+
+.zym_search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 7px;
+  margin-top: 13px;
+}
+
+.zym_search-tags--blue { margin-top: 15px; }
+
+.zym_search-tag {
+  height: 29px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: #f6f5fb;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #222222;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zym_search-tag--blue { background: #e8f1fe; color: #2f63b8; }
+
+.zym_search-tag-emoji { display: inline-flex; width: 17px; height: 17px; }
+
+.zym_search-tag-emoji svg { width: 17px; height: 17px; }
+
+.zym_search-tag-more {
+  width: 29px;
+  height: 29px;
+  flex: none;
+  border: 0;
+  border-radius: 5px;
+  background: #f6f5fb;
+  color: #6b7280;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zym_search-tag-more svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+
+.zym_search-tag-more--open svg { transform: rotate(180deg); }
+
+/* ============ 榜单卡片（横向滑动，第二张被屏幕裁切） ============ */
+.zym_search-charts {
+  display: flex;
+  gap: 11px;
+  padding: 0 15px 2px;
+  margin-top: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.zym_search-charts::-webkit-scrollbar { display: none; }
+
+.zym_search-card {
+  flex: 0 0 230px;
+  width: 230px;
+  padding: 13px 13px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbfcff 0%, #f2f6fe 100%);
+}
+
+.zym_search-card-head { display: flex; align-items: center; gap: 9px; }
+
+.zym_search-card-title { font-size: 17px; line-height: 22px; font-weight: 700; color: #111111; }
+
+.zym_search-card-play {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: #e9eef8;
+  color: #16181d;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.zym_search-card-play svg { width: 12px; height: 12px; }
+
+.zym_search-list { list-style: none; margin-top: 11px; }
+
+.zym_search-row {
+  display: flex;
+  gap: 6px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.zym_search-rank {
+  flex: none;
+  width: 18px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  font-style: italic;
+  color: #b3b9c2;
+  text-align: left;
+}
+
+.zym_search-row:nth-child(-n+3) .zym_search-rank { color: #f5533f; }
+
+.zym_search-info { flex: 1; min-width: 0; }
+
+.zym_search-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.zym_search-name-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zym_search-tag-sing {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #26282e;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.zym_search-arrow { flex: none; font-size: 13px; color: #ff8a3c; }
+
+.zym_search-up {
+  flex: none;
+  color: #ff6a4d;
+  font-size: 12px;
+}
+
+.zym_search-desc {
+  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 15px;
+  color: #9aa0a8;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zym_search-empty {
+  font-size: 15px;
+  color: #9aa0a8;
+  padding: 4px 0;
+}
+
+/* ============ 底部播放条 ============ */
+.zym_search-player {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  width: calc(100% - 22px);
+  max-width: 458px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 3px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #f4e9e0 0%, #f6ece5 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px rgba(120, 86, 62, 0.14);
+  z-index: 20;
+}
+
+.zym_search-player-cover {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.zym_search-player-info { flex: 1; min-width: 0; }
+
+.zym_search-player-name {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #111111;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zym_search-player-artist {
+  font-size: 13.5px;
+  line-height: 18px;
+  color: #5f6470;
+}
+
+.zym_search-player-btn {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #1b1b1b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zym_search-player-btn svg { width: 24px; height: 24px; }
+
+.zym_search-player-play svg { width: 24px; height: 24px; }
+
+.zym_search-player-btn--liked { color: #f5533f; }
+
+.zym_search-player-btn--liked svg { fill: currentColor; }

@@ -88,6 +88,8 @@ body {
   align-items: center;
   gap: 6px;
   padding: 0 11px 0 5px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .zym_search-logo { width: 26px; height: 26px; flex: none; }
@@ -142,7 +144,7 @@ body {
 
 .zym_avatar svg { width: 17px; height: 17px; }
 
-.zym_login-text { font-size: 15px; font-weight: 700; color: #111; }
+.zym_login-text { font-size: 15px; font-weight: 700; color: #111; text-decoration: none; }
 
 .zym_booking {
   margin-left: auto;

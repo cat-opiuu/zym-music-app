@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>登录 - 音乐</title>
+  <link rel="stylesheet" href="css/zym_login.css">
+</head>
+<body>
+  <div class="zym_login-stage">
+  <div class="zym_login-page">
+
+    <!-- 返回 -->
+    <a href="index.html" class="zym_login-back" id="zym_login_back" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 4.5L7.5 12l7.5 7.5"/>
+      </svg>
+    </a>
+
+    <!-- 品牌 -->
+    <div class="zym_login-brand">
+      <span class="zym_login-k">K</span>
+      <span class="zym_login-name">酷狗音乐</span>
+    </div>
+
+    <!-- 第三方登录 -->
+    <div class="zym_login-actions">
+      <button type="button" class="zym_login-btn zym_login-btn--wechat" id="zym_login_wechat">
+        <span class="zym_login-last">上次登录</span>
+        <svg class="zym_login-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9.3 3.6c-3.6 0-6.5 2.5-6.5 5.6 0 1.8 1 3.4 2.6 4.4l-.6 2.1 2.4-1.2c.7.2 1.4.3 2.1.3h.5a5.4 5.4 0 0 1-.2-1.4c0-3.2 3-5.7 6.7-5.7h.5C16.1 5.3 13 3.6 9.3 3.6z"/>
+          <circle cx="7" cy="7.8" r=".9" fill="#5cc85e"/>
+          <circle cx="11.7" cy="7.8" r=".9" fill="#5cc85e"/>
+          <path d="M15.2 8.6c3.1 0 5.6 2.1 5.6 4.8 0 1.5-.8 2.9-2.1 3.8l.5 1.8-2-1a8.9 8.9 0 0 1-2 .2c-3.1 0-5.6-2.1-5.6-4.8s2.5-4.8 5.6-4.8z"/>
+          <circle cx="13.4" cy="12.6" r=".8" fill="#5cc85e"/>
+          <circle cx="17.2" cy="12.6" r=".8" fill="#5cc85e"/>
+        </svg>
+        微信登录
+      </button>
+
+      <button type="button" class="zym_login-btn zym_login-btn--qq" id="zym_login_qq">
+        <svg class="zym_login-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.4c-2.5 0-4.2 1.9-4.2 4.4 0 .7.1 1.4.3 2-.9 1.2-1.6 2.7-2 4.1-.3 1-.7 2.3-.3 2.8.3.4.9.3 1.4-.3.2.9.6 1.7 1.1 2.3-.7.5-1.2 1.1-1.2 1.6 0 .9 1.9 1.7 4.9 1.7s4.9-.8 4.9-1.7c0-.5-.5-1.1-1.2-1.6.5-.6.9-1.4 1.1-2.3.5.6 1.1.7 1.4.3.4-.5 0-1.8-.3-2.8-.4-1.4-1.1-2.9-2-4.1.2-.6.3-1.3.3-2 0-2.5-1.7-4.4-4.2-4.4z"/>
+          <ellipse cx="9.9" cy="7.9" rx=".8" ry="1" fill="#3d9bf3"/>
+          <ellipse cx="14.1" cy="7.9" rx=".8" ry="1" fill="#3d9bf3"/>
+          <path d="M10.6 11.4c.9.5 1.9.5 2.8 0" stroke="#3d9bf3" stroke-width=".9" stroke-linecap="round" fill="none"/>
+        </svg>
+        QQ登录
+      </button>
+
+      <div class="zym_login-links">
+        <button type="button" class="zym_login-link" id="zym_login_phone">手机号码登录</button>
+        <span class="zym_login-split"></span>
+        <button type="button" class="zym_login-link" id="zym_login_more">更多登录方式</button>
+      </div>
+    </div>
+
+    <!-- 协议 -->
+    <div class="zym_login-agree" id="zym_login_agree">
+      <span class="zym_login-check" id="zym_login_check" role="checkbox" aria-checked="false" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 12.5l4.6 4.6L19.5 6.6"/>
+        </svg>
+      </span>
+      <p class="zym_login-agree-text">
+        同意
+        <a href="#" class="zym_login-policy">用户协议</a>、
+        <a href="#" class="zym_login-policy">隐私政策</a>、<br>
+        <a href="#" class="zym_login-policy">儿童隐私政策</a>
+        和
+        <a href="#" class="zym_login-policy">第三方信息共享清单</a>
+      </p>
+    </div>
+
+    <!-- 帮助 -->
+    <button type="button" class="zym_login-help" id="zym_login_help">
+      登录遇到问题
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="12" cy="12" r="8.6"/>
+        <path d="M9.8 9.4a2.3 2.3 0 1 1 3.1 2.2c-.6.3-.9.8-.9 1.4v.3" stroke-linecap="round"/>
+        <circle cx="12" cy="16.4" r=".9" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
+
+  </div>
+  </div>
+
+  <!-- 手机号登录 / 注册面板 -->
+    <div class="zym_login-mask" id="zym_login_mask"></div>
+    <section class="zym_login-sheet" id="zym_login_sheet" aria-hidden="true">
+      <button type="button" class="zym_login-close" id="zym_login_close" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <h2 class="zym_login-sheet-title" id="zym_sheet_title">手机号登录</h2>
+
+      <div class="zym_login-tabs" id="zym_login_tabs">
+        <button type="button" class="zym_login-tab zym_login-tab--on" data-mode="code">验证码登录</button>
+        <button type="button" class="zym_login-tab" data-mode="password">密码登录</button>
+      </div>
+
+      <form class="zym_login-form" id="zym_login_form" novalidate>
+        <label class="zym_login-field">
+          <span class="zym_login-prefix">+86</span>
+          <input type="tel" id="zym_login_phone_input" class="zym_login-input" maxlength="11" placeholder="请输入手机号" autocomplete="tel">
+        </label>
+
+        <label class="zym_login-field" id="zym_login_code_field">
+          <input type="text" id="zym_login_code_input" class="zym_login-input" maxlength="6" placeholder="请输入验证码" inputmode="numeric">
+          <button type="button" class="zym_login-code-btn" id="zym_login_code_btn">获取验证码</button>
+        </label>
+
+        <label class="zym_login-field" id="zym_login_pwd_field" hidden>
+          <input type="password" id="zym_login_pwd_input" class="zym_login-input" maxlength="20" placeholder="请输入密码" autocomplete="current-password">
+        </label>
+
+        <label class="zym_login-field" id="zym_login_confirm_field" hidden>
+          <input type="password" id="zym_login_confirm_input" class="zym_login-input" maxlength="20" placeholder="请再次输入密码" autocomplete="new-password">
+        </label>
+
+        <p class="zym_login-error" id="zym_login_error"></p>
+
+        <button type="submit" class="zym_login-submit" id="zym_login_submit">登录</button>
+
+        <div class="zym_login-switch">
+          <span id="zym_login_switch_text">还没有账号？</span>
+          <button type="button" class="zym_login-switch-btn" id="zym_login_switch">立即注册</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 轻提示 -->
+    <div class="zym_login-toast" id="zym_login_toast" role="status" aria-live="polite"></div>
+
+  <script src="js/zym_login.js"></script>
+</body>
+</html>

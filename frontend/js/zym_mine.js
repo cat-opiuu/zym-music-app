@@ -30,12 +30,46 @@ function zym_renderRecent() {
   }).join("");
 }
 
+// 同步登录态（登录页会把用户信息写入 localStorage）
+function zym_syncLoginState() {
+  const zym_login = document.getElementById("zym_mine_login");
+  const zym_tip = document.querySelector(".zym_mine-login-tip");
+  if (!zym_login || !zym_tip) return;
+
+  let zym_user = null;
+  try {
+    zym_user = JSON.parse(localStorage.getItem("zym_user") || "null");
+  } catch (zym_err) {
+    console.error("[zym] 登录态解析失败", zym_err);
+  }
+  if (!zym_user) return;
+
+  console.log("[zym] 已登录用户", zym_user);
+  zym_login.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 19.6c1.5-3.5 4.1-5.2 7.2-5.2s5.7 1.7 7.2 5.2z"/></svg>' + zym_user.nickname;
+  zym_tip.textContent = "已登录 · 尊享精准推荐";
+}
+
 // 绑定交互
 function zym_bindMineEvents() {
   const zym_login = document.getElementById("zym_mine_login");
   if (zym_login) {
     zym_login.addEventListener("click", function () {
-      console.log("[zym] 点击立即登录");
+      let zym_user = null;
+      try {
+        zym_user = JSON.parse(localStorage.getItem("zym_user") || "null");
+      } catch (zym_err) {
+        console.error("[zym] 登录态解析失败", zym_err);
+      }
+      if (!zym_user) {
+        console.log("[zym] 点击立即登录，跳转登录页");
+        window.location.href = "zym_login.html";
+        return;
+      }
+      if (window.confirm("确定退出登录吗？")) {
+        localStorage.removeItem("zym_user");
+        console.log("[zym] 已退出登录");
+        window.location.reload();
+      }
     });
   }
 
@@ -72,5 +106,6 @@ function zym_bindMineEvents() {
   });
 }
 
+zym_syncLoginState();
 zym_renderRecent();
 zym_bindMineEvents();
