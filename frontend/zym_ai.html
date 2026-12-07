@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>酷小狗 - AI智能助手</title>
+  <link rel="stylesheet" href="css/zym_ai.css">
+</head>
+<body>
+  <div class="zym_ai-page">
+
+    <!-- 顶部导航 -->
+    <header class="zym_ai-nav">
+      <button type="button" class="zym_ai-back" id="zym_ai_back" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4.5L7.5 12l7.5 7.5"/>
+        </svg>
+      </button>
+      <div class="zym_ai-nav-title">
+        <h1 class="zym_ai-nav-name">酷小狗</h1>
+        <span class="zym_ai-nav-sub">AI智能助手</span>
+      </div>
+      <button type="button" class="zym_ai-nav-robot" id="zym_ai_robot" aria-label="酷小狗">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6.4c-3.1 0-5.5 2.4-5.5 5.6 0 3.2 2.4 5.6 5.5 5.6s5.5-2.4 5.5-5.6c0-3.2-2.4-5.6-5.5-5.6z"/>
+          <path d="M7.3 8.1C6.1 9 5.2 10.6 5.2 12.5c0 1.3.4 2.3 1 2.9"/>
+          <path d="M16.7 8.1c1.2.9 2.1 2.5 2.1 4.4 0 1.3-.4 2.3-1 2.9"/>
+          <path d="M9.9 12.4v1.5M14.1 12.4v1.5"/>
+          <ellipse cx="12" cy="14.4" rx="0.9" ry="0.72" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 聊天内容区 -->
+    <main class="zym_ai-scroll" id="zym_ai_scroll">
+      <p class="zym_ai-history-tip">下拉可查看历史</p>
+
+      <!-- 欢迎语 -->
+      <section class="zym_ai-welcome">
+        <span class="zym_ai-avatar" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <ellipse cx="9.2" cy="9.2" rx="4.1" ry="5.4" fill="#0f1115" transform="rotate(-28 9.2 9.2)"/>
+            <ellipse cx="26.8" cy="9.2" rx="4.1" ry="5.4" fill="#0f1115" transform="rotate(28 26.8 9.2)"/>
+            <ellipse cx="14.1" cy="18.6" rx="1.25" ry="2.15" fill="#0f1115"/>
+            <ellipse cx="21.9" cy="18.6" rx="1.25" ry="2.15" fill="#0f1115"/>
+            <path d="M18 20.7c1.45 0 2.6 1 2.6 2.15 0 1.05-1.15 1.85-2.6 1.85s-2.6-.8-2.6-1.85c0-1.15 1.15-2.15 2.6-2.15z" fill="#0f1115"/>
+          </svg>
+        </span>
+        <h2 class="zym_ai-hi">Hi，猫猫</h2>
+      </section>
+
+      <!-- 推荐卡片 -->
+      <section class="zym_ai-card">
+        <h3 class="zym_ai-card-title">有些歌，替你记住了这些年</h3>
+        <p class="zym_ai-card-desc">你的听歌轨迹已换算成声音坐标，定位到专属星球，即刻启航！</p>
+
+        <div class="zym_ai-poster">
+          <svg class="zym_ai-space" viewBox="0 0 330 305" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="zym_ai_blur" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="18"/>
+              </filter>
+              <filter id="zym_ai_blur_s" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+            <linearGradient id="zym_ai_rim_top" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="330" y2="70">
+              <stop offset="0" stop-color="#3ad9ff"/>
+              <stop offset="0.45" stop-color="#8ff6ff"/>
+              <stop offset="0.75" stop-color="#d6fdff"/>
+              <stop offset="1" stop-color="#8f7dff"/>
+            </linearGradient>
+            <linearGradient id="zym_ai_rim_pink" gradientUnits="userSpaceOnUse" x1="230" y1="40" x2="345" y2="140">
+              <stop offset="0" stop-color="#ff9d69"/>
+              <stop offset="0.4" stop-color="#ffe066"/>
+              <stop offset="0.75" stop-color="#d8ff7a"/>
+              <stop offset="1" stop-color="#f4ffc2"/>
+            </linearGradient>
+            <linearGradient id="zym_ai_rim_bottom" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="330" y2="0">
+              <stop offset="0" stop-color="#5aa8ff"/>
+              <stop offset="0.3" stop-color="#ff6bd6"/>
+              <stop offset="0.62" stop-color="#ffb86b"/>
+              <stop offset="1" stop-color="#9dff86"/>
+            </linearGradient>
+            <linearGradient id="zym_ai_meteor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#eaf7ff" stop-opacity="0.95"/>
+            </linearGradient>
+            <rect width="330" height="305" fill="#05050e"/>
+            <ellipse cx="255" cy="-175" rx="250" ry="235" fill="#0e3140" opacity="0.55"/>
+            <ellipse cx="255" cy="-175" rx="250" ry="235" fill="none" stroke="url(#zym_ai_rim_top)" stroke-width="5.5" opacity="0.95" filter="url(#zym_ai_blur_s)"/>
+            <ellipse cx="398" cy="96" rx="180" ry="58" fill="#ff3fd0" opacity="0.65" filter="url(#zym_ai_blur)" transform="rotate(-15 398 96)"/>
+            <ellipse cx="382" cy="90" rx="120" ry="30" fill="#ff9be9" opacity="0.5" filter="url(#zym_ai_blur_s)" transform="rotate(-15 382 90)"/>
+            <ellipse cx="398" cy="96" rx="180" ry="58" fill="none" stroke="url(#zym_ai_rim_pink)" stroke-width="3" opacity="0.9" filter="url(#zym_ai_blur_s)" transform="rotate(-15 398 96)"/>
+            <ellipse cx="400" cy="196" rx="170" ry="56" fill="#7a52ff" opacity="0.6" filter="url(#zym_ai_blur)" transform="rotate(-15 400 196)"/>
+            <ellipse cx="400" cy="196" rx="170" ry="56" fill="none" stroke="#6fe0ff" stroke-width="2.5" opacity="0.8" filter="url(#zym_ai_blur_s)" transform="rotate(-15 400 196)"/>
+            <ellipse cx="120" cy="430" rx="330" ry="195" fill="#33206e" opacity="0.5" filter="url(#zym_ai_blur)"/>
+            <ellipse cx="120" cy="430" rx="330" ry="195" fill="none" stroke="url(#zym_ai_rim_bottom)" stroke-width="5.5" opacity="0.9" filter="url(#zym_ai_blur_s)"/>
+            <path d="M46 26l58 34" stroke="url(#zym_ai_meteor)" stroke-width="2" stroke-linecap="round" opacity="0.8" filter="url(#zym_ai_blur_s)"/>
+            <path d="M18 150l30 18" stroke="url(#zym_ai_meteor)" stroke-width="1.6" stroke-linecap="round" opacity="0.65" filter="url(#zym_ai_blur_s)"/>
+            <path d="M150 218l34 20" stroke="url(#zym_ai_meteor)" stroke-width="1.5" stroke-linecap="round" opacity="0.55" filter="url(#zym_ai_blur_s)"/>
+            <path d="M167 80l2.6 7.6 7.6 2.6-7.6 2.6-2.6 7.6-2.6-7.6-7.6-2.6 7.6-2.6z" fill="#ffffff" opacity="0.95"/>
+            <path d="M96 140l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z" fill="#ffffff" opacity="0.8"/>
+            <g fill="#ffffff">
+              <circle cx="24" cy="36" r="1" opacity="0.8"/><circle cx="58" cy="18" r="0.7" opacity="0.5"/>
+              <circle cx="96" cy="52" r="1.1" opacity="0.7"/><circle cx="132" cy="26" r="0.6" opacity="0.45"/>
+              <circle cx="170" cy="64" r="0.9" opacity="0.6"/><circle cx="212" cy="30" r="0.7" opacity="0.5"/>
+              <circle cx="252" cy="18" r="1" opacity="0.75"/><circle cx="296" cy="44" r="0.7" opacity="0.5"/>
+              <circle cx="318" cy="88" r="1" opacity="0.6"/><circle cx="36" cy="96" r="0.8" opacity="0.55"/>
+              <circle cx="78" cy="118" r="0.6" opacity="0.4"/><circle cx="120" cy="92" r="0.9" opacity="0.6"/>
+              <circle cx="158" cy="126" r="0.7" opacity="0.45"/><circle cx="196" cy="104" r="1" opacity="0.6"/>
+              <circle cx="240" cy="132" r="0.7" opacity="0.5"/><circle cx="286" cy="110" r="0.9" opacity="0.55"/>
+              <circle cx="322" cy="168" r="0.7" opacity="0.45"/><circle cx="30" cy="160" r="1" opacity="0.5"/>
+              <circle cx="66" cy="204" r="0.7" opacity="0.4"/><circle cx="110" cy="186" r="0.9" opacity="0.5"/>
+              <circle cx="150" cy="220" r="0.6" opacity="0.4"/><circle cx="192" cy="196" r="0.8" opacity="0.45"/>
+              <circle cx="236" cy="226" r="0.7" opacity="0.45"/><circle cx="278" cy="204" r="0.9" opacity="0.5"/>
+              <circle cx="312" cy="242" r="0.7" opacity="0.4"/><circle cx="48" cy="256" r="0.8" opacity="0.4"/>
+            </g>
+          </svg>
+
+          <div class="zym_ai-poster-top">
+            <span class="zym_ai-poster-brand">KUGOU 22 COSMIC JOURNEY</span>
+            <span class="zym_ai-poster-tags"><i>2026</i><i>K22</i></span>
+          </div>
+
+          <div class="zym_ai-poster-title">你的听歌轨迹<br>能抵达<span class="zym_ai-green">哪颗星</span></div>
+
+          <button type="button" class="zym_ai-poster-btn" id="zym_ai_poster_btn">查收酷狗22周年时光档案</button>
+        </div>
+      </section>
+
+      <!-- 推荐问题气泡 -->
+      <div class="zym_ai-msg zym_ai-msg--ai zym_ai-msg--suggest">
+        <p class="zym_ai-msg-text">周杰伦12月18日在三亚开阳光三亚嘉年华演唱会，连唱三场，先听这份歌单等海边合唱。<span class="zym_ai-msg-arrow">→</span></p>
+      </div>
+      <button type="button" class="zym_ai-collapse" id="zym_ai_collapse" aria-label="收起">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 9.5L12 15l5.5-5.5"/>
+        </svg>
+      </button>
+
+      <!-- 快捷提问 -->
+      <div class="zym_ai-chips" id="zym_ai_chips">
+        <button type="button" class="zym_ai-chip" data-zym-prompt="帮我生成我的历史听歌报告">
+          <span class="zym_ai-chip-icon">🪐</span>历史听歌报告
+        </button>
+        <button type="button" class="zym_ai-chip" data-zym-prompt="帮我看看今天的运势怎么样">
+          <span class="zym_ai-chip-icon">🔮</span>今日运势
+        </button>
+        <button type="button" class="zym_ai-chip" data-zym-prompt="帮我整理一份适合通勤听的歌单">
+          <span class="zym_ai-chip-icon">🎞️</span>整理歌单
+        </button>
+        <button type="button" class="zym_ai-chip" data-zym-prompt="帮我做一张歌词海报">
+          <span class="zym_ai-chip-icon">🎧</span>歌词海报
+        </button>
+        <button type="button" class="zym_ai-chip" data-zym-prompt="用AI帮我写一首关于夏天的歌">
+          <span class="zym_ai-chip-icon">🎵</span>AI写歌
+        </button>
+      </div>
+
+      <!-- 动态消息列表 -->
+      <div class="zym_ai-msgs" id="zym_ai_msgs"></div>
+    </main>
+
+    <!-- 底部输入区 -->
+    <footer class="zym_ai-foot">
+      <div class="zym_ai-inputbar">
+        <button type="button" class="zym_ai-voice" id="zym_ai_voice" aria-label="语音">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9.2"/>
+            <path d="M8.2 10.4v3.2M11 8.6v6.8M13.8 9.6v4.8M16.6 10.4v3.2"/>
+          </svg>
+        </button>
+        <input type="text" id="zym_ai_input" class="zym_ai-input" placeholder="发送消息或按住说话..." autocomplete="off">
+        <button type="button" class="zym_ai-imgbtn" id="zym_ai_imgbtn" aria-label="图片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.6" y="4.8" width="16.8" height="14.4" rx="2.6"/>
+            <path d="M6.6 16.2l3.4-3.8 2.8 3 2.4-2.6 3.2 3.4"/>
+            <circle cx="8.8" cy="9.2" r="1.3"/>
+          </svg>
+        </button>
+      </div>
+      <p class="zym_ai-note">以上内容由元宝AI生成</p>
+    </footer>
+
+  </div>
+  <script src="js/zym_ai.js"></script>
+</body>
+</html>

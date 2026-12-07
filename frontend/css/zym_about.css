@@ -1,0 +1,194 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zym_about-page {
+  width: 100%;
+  max-width: 393px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  animation: zym_about_page_in 0.28s ease-out;
+}
+
+/* 从首页进入 / 返回首页的过渡动画 */
+.zym_about-page--out {
+  animation: zym_about_page_out 0.22s ease-in forwards;
+}
+
+@keyframes zym_about_page_in {
+  from { opacity: 0.35; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zym_about_page_out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(18px); }
+}
+
+/* ============ 顶部导航 ============ */
+.zym_about-nav {
+  position: relative;
+  flex: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #ffffff;
+}
+
+.zym_about-back {
+  width: 36px;
+  height: 36px;
+  margin-left: -6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #23262b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.zym_about-back svg { width: 22px; height: 22px; display: block; }
+
+.zym_about-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-top: 2px;
+  transform: translate(-50%, -50%);
+  font-size: 16.5px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #14171d;
+  white-space: nowrap;
+}
+
+/* ============ Logo 与版本 ============ */
+.zym_about-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 0 22px;
+  background: #f8f9fd;
+}
+
+.zym_about-logo {
+  width: 68px;
+  height: 68px;
+  display: block;
+}
+
+.zym_about-version {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #33363c;
+}
+
+/* ============ 功能列表 ============ */
+.zym_about-list {
+  flex: none;
+  list-style: none;
+  background: #ffffff;
+}
+
+.zym_about-item {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid #f6f6f8;
+  cursor: pointer;
+}
+
+.zym_about-item:active { background: #f7f8fa; }
+
+.zym_about-item-name {
+  flex: 1;
+  font-size: 16px;
+  line-height: 22px;
+  color: #14171d;
+}
+
+.zym_about-item-arrow {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: #c8cdd7;
+}
+
+.zym_about-item-arrow svg { width: 14px; height: 14px; display: block; }
+
+/* ============ 页脚 ============ */
+.zym_about-footer {
+  position: relative;
+  flex: 1;
+  padding: 63px 20px 30px;
+  background: #f8f9fd;
+  text-align: center;
+}
+
+.zym_about-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 15px;
+  color: #4c7ac9;
+  white-space: nowrap;
+}
+
+.zym_about-link {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.zym_about-sep {
+  margin: 0 3px;
+  color: #4c7ac9;
+}
+
+.zym_about-link--dot::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e33a26;
+}
+
+.zym_about-copy {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 15px;
+  color: #90949d;
+}
+
+.zym_about-icp {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 15px;
+  color: #90949d;
+}
