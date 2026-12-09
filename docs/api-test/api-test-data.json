@@ -1,0 +1,208 @@
+[
+  {
+    "no": 1,
+    "title": "歌曲列表（分页）",
+    "desc": "分页返回 total 与 list，列表页使用",
+    "method": "GET",
+    "url": "http://localhost:8219/api/song/list?page=1&size=2",
+    "headers": {},
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"list\": [\n      {\n        \"zym_song_id\": 1,\n        \"zym_title\": \"你走\",\n        \"zym_artist\": \"松紧先生 李宗锦\",\n        \"zym_album\": \"你走\",\n        \"zym_tag\": \"纵使悲凉也是情\",\n        \"zym_cover\": \"images/zym_cover_1.svg\",\n        \"zym_audio_url\": \"/audio/zym_ni_zou.mp3\",\n        \"zym_duration\": 255,\n        \"zym_play_count\": 128640,\n        \"zym_category_id\": 1,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_category_name\": \"华语\"\n      },\n      {\n        \"zym_song_id\": 2,\n        \"zym_title\": \"多情种\",\n        \"zym_artist\": \"胡杨林\",\n        \"zym_album\": \"多情种\",\n        \"zym_tag\": \"肖战助力好歌\",\n        \"zym_cover\": \"images/zym_cover_2.svg\",\n        \"zym_audio_url\": \"/audio/zym_duo_qing_zhong.mp3\",\n        \"zym_duration\": 238,\n        \"zym_play_count\": 96420,\n        \"zym_category_id\": 8,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_category_name\": \"怀旧\"\n      }\n    ],\n    \"total\": 10,\n    \"page\": 1,\n    \"size\": 2\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 2,
+    "title": "歌曲详情",
+    "desc": "按 id 返回单条完整数据，含分类名与评论数",
+    "method": "GET",
+    "url": "http://localhost:8219/api/song/detail/2",
+    "headers": {},
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"zym_song_id\": 2,\n    \"zym_title\": \"多情种\",\n    \"zym_artist\": \"胡杨林\",\n    \"zym_album\": \"多情种\",\n    \"zym_tag\": \"肖战助力好歌\",\n    \"zym_cover\": \"images/zym_cover_2.svg\",\n    \"zym_audio_url\": \"/audio/zym_duo_qing_zhong.mp3\",\n    \"zym_duration\": 238,\n    \"zym_play_count\": 96420,\n    \"zym_category_id\": 8,\n    \"zym_created_at\": \"2026-12-07 16:29:27\",\n    \"zym_category_name\": \"怀旧\",\n    \"zym_comment_count\": 1\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 3,
+    "title": "歌曲搜索",
+    "desc": "关键词匹配歌名 / 歌手 / 专辑，分页返回",
+    "method": "GET",
+    "url": "http://localhost:8219/api/song/search?kw=周杰伦&page=1&size=2",
+    "headers": {},
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"list\": [\n      {\n        \"zym_song_id\": 6,\n        \"zym_title\": \"晴天\",\n        \"zym_artist\": \"周杰伦\",\n        \"zym_album\": \"叶惠美\",\n        \"zym_tag\": \"青春回忆\",\n        \"zym_cover\": \"images/zym_cover_3.svg\",\n        \"zym_audio_url\": \"/audio/zym_qing_tian.mp3\",\n        \"zym_duration\": 269,\n        \"zym_play_count\": 512880,\n        \"zym_category_id\": 1,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_category_name\": \"华语\"\n      },\n      {\n        \"zym_song_id\": 7,\n        \"zym_title\": \"七里香\",\n        \"zym_artist\": \"周杰伦\",\n        \"zym_album\": \"七里香\",\n        \"zym_tag\": \"怀旧必听\",\n        \"zym_cover\": \"images/zym_cover_1.svg\",\n        \"zym_audio_url\": \"/audio/zym_qi_li_xiang.mp3\",\n        \"zym_duration\": 299,\n        \"zym_play_count\": 401025,\n        \"zym_category_id\": 8,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_category_name\": \"怀旧\"\n      }\n    ],\n    \"total\": 4,\n    \"page\": 1,\n    \"size\": 2,\n    \"kw\": \"周杰伦\"\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 4,
+    "title": "用户登录",
+    "desc": "返回 token 与用户信息，后续管理接口携带 token",
+    "method": "POST",
+    "url": "http://localhost:8219/api/user/login",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "username": "admin",
+      "password": "123456"
+    },
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"登录成功\",\n  \"data\": {\n    \"token\": \"eyJ1aWQiOjEsInJv…\",\n    \"user\": {\n      \"zym_user_id\": 1,\n      \"zym_username\": \"admin\",\n      \"zym_phone\": null,\n      \"zym_email\": null,\n      \"zym_nickname\": \"管理员\",\n      \"zym_avatar\": \"images/zym_avatar_1.svg\",\n      \"zym_role\": 1,\n      \"zym_created_at\": \"2026-12-07 16:29:27\"\n    }\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 5,
+    "title": "用户注册",
+    "desc": "校验用户名、手机号唯一，注册成功自动返回 token",
+    "method": "POST",
+    "url": "http://localhost:8219/api/user/register",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "username": "zymtest84505",
+      "phone": "13999484505",
+      "password": "123456",
+      "nickname": "接口测试用户"
+    },
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"注册成功\",\n  \"data\": {\n    \"token\": \"eyJ1aWQiOjE3LCJy…\",\n    \"user\": {\n      \"zym_user_id\": 17,\n      \"zym_username\": \"zymtest84505\",\n      \"zym_phone\": \"13999484505\",\n      \"zym_email\": null,\n      \"zym_nickname\": \"接口测试用户\",\n      \"zym_avatar\": \"images/zym_avatar_1.svg\",\n      \"zym_role\": 0,\n      \"zym_created_at\": \"2026-12-09 14:58:04\"\n    }\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 6,
+    "title": "分类列表",
+    "desc": "返回全部分类，列表页筛选用",
+    "method": "GET",
+    "url": "http://localhost:8219/api/category/list",
+    "headers": {},
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"list\": [\n      {\n        \"zym_category_id\": 1,\n        \"zym_name\": \"华语\",\n        \"zym_sort\": 1,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 4\n      },\n      {\n        \"zym_category_id\": 2,\n        \"zym_name\": \"粤语\",\n        \"zym_sort\": 2,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 2\n      },\n      {\n        \"zym_category_id\": 3,\n        \"zym_name\": \"DJ\",\n        \"zym_sort\": 3,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 0\n      },\n      {\n        \"zym_category_id\": 4,\n        \"zym_name\": \"古风\",\n        \"zym_sort\": 4,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 1\n      },\n      {\n        \"zym_category_id\": 5,\n        \"zym_name\": \"摇滚\",\n        \"zym_sort\": 5,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 0\n      },\n      {\n        \"zym_category_id\": 6,\n        \"zym_name\": \"民谣\",\n        \"zym_sort\": 6,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 1\n      },\n      {\n        \"zym_category_id\": 7,\n        \"zym_name\": \"电子\",\n        \"zym_sort\": 7,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 0\n      },\n      {\n        \"zym_category_id\": 8,\n        \"zym_name\": \"怀旧\",\n        \"zym_sort\": 8,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_song_count\": 2\n      }\n    ],\n    \"total\": 8\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 7,
+    "title": "评论列表",
+    "desc": "某首歌的评论列表，含昵称、头像与回复数",
+    "method": "GET",
+    "url": "http://localhost:8219/api/comment/list?songId=4&page=1&size=2",
+    "headers": {},
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"list\": [\n      {\n        \"zym_comment_id\": 2,\n        \"zym_song_id\": 4,\n        \"zym_user_id\": 3,\n        \"zym_content\": \"陈粒的声音一开口就有江湖气，副歌部分太上头了。\",\n        \"zym_like_count\": 98,\n        \"zym_parent_id\": null,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_nickname\": \"夜曲收藏家\",\n        \"zym_avatar\": \"images/zym_avatar_3.svg\",\n        \"zym_reply_count\": 0\n      },\n      {\n        \"zym_comment_id\": 1,\n        \"zym_song_id\": 4,\n        \"zym_user_id\": 2,\n        \"zym_content\": \"第一次听走马是在大学宿舍，现在工作三年了还是会单曲循环。\",\n        \"zym_like_count\": 126,\n        \"zym_parent_id\": null,\n        \"zym_created_at\": \"2026-12-07 16:29:27\",\n        \"zym_nickname\": \"听歌的猫\",\n        \"zym_avatar\": \"images/zym_avatar_2.svg\",\n        \"zym_reply_count\": 1\n      }\n    ],\n    \"total\": 3,\n    \"page\": 1,\n    \"size\": 2\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 8,
+    "title": "新增歌曲（后台）",
+    "desc": "需携带 token，管理员权限",
+    "method": "POST",
+    "url": "http://localhost:8219/api/song",
+    "headers": {
+      "Authorization": "Bearer eyJ1aWQiOjEsInJv…",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "title": "接口测试歌曲",
+      "artist": "测试歌手",
+      "album": "测试专辑",
+      "duration": 200,
+      "categoryId": 1
+    },
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"新增成功\",\n  \"data\": {\n    \"zym_song_id\": 15\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 9,
+    "title": "修改歌曲（后台）",
+    "desc": "需携带 token，按 id 修改歌曲信息",
+    "method": "PUT",
+    "url": "http://localhost:8219/api/song/15",
+    "headers": {
+      "Authorization": "Bearer eyJ1aWQiOjEsInJv…",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "title": "接口测试歌曲（已修改）",
+      "artist": "测试歌手"
+    },
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"修改成功\",\n  \"data\": {\n    \"zym_song_id\": 15\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 10,
+    "title": "删除歌曲（后台）",
+    "desc": "需携带 token，删除后级联清理评论",
+    "method": "DELETE",
+    "url": "http://localhost:8219/api/song/15",
+    "headers": {
+      "Authorization": "Bearer eyJ1aWQiOjEsInJv…"
+    },
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"删除成功\",\n  \"data\": {\n    \"zym_song_id\": 15\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 11,
+    "title": "仪表盘统计",
+    "desc": "需携带 token，管理员仪表盘图表数据",
+    "method": "GET",
+    "url": "http://localhost:8219/api/stats/overview",
+    "headers": {
+      "Authorization": "Bearer eyJ1aWQiOjEsInJv…"
+    },
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"ok\",\n  \"data\": {\n    \"zym_total\": {\n      \"zym_user\": 10,\n      \"zym_song\": 10,\n      \"zym_category\": 8,\n      \"zym_comment\": 10,\n      \"zym_play\": 3158082\n    },\n    \"zym_topSongs\": [\n      {\n        \"zym_song_id\": 6,\n        \"zym_title\": \"晴天\",\n        \"zym_artist\": \"周杰伦\",\n        \"zym_play_count\": 512880\n      },\n      {\n        \"zym_song_id\": 8,\n        \"zym_title\": \"海阔天空\",\n        \"zym_artist\": \"Beyond\",\n        \"zym_play_count\": 460770\n      },\n      {\n        \"zym_song_id\": 7,\n        \"zym_title\": \"七里香\",\n        \"zym_artist\": \"周杰伦\",\n        \"zym_play_count\": 401025\n      },\n      {\n        \"zym_song_id\": 10,\n        \"zym_title\": \"夜曲\",\n        \"zym_artist\": \"周杰伦\",\n        \"zym_play_count\": 398260\n      },\n      {\n        \"zym_song_id\": 9,\n        \"zym_title\": \"发如雪\",\n        \"zym_artist\": \"周杰伦\",\n        \"zym_play_count\": 356120\n      }\n    ],\n    \"zym_categoryDist\": [\n      {\n        \"zym_name\": \"华语\",\n        \"zym_song_count\": 4\n      },\n      {\n        \"zym_name\": \"粤语\",\n        \"zym_song_count\": 2\n      },\n      {\n        \"zym_name\": \"DJ\",\n        \"zym_song_count\": 0\n      },\n      {\n        \"zym_name\": \"古风\",\n        \"zym_song_count\": 1\n      },\n      {\n        \"zym_name\": \"摇滚\",\n        \"zym_song_count\": 0\n      },\n      {\n        \"zym_name\": \"民谣\",\n        \"zym_song_count\": 1\n      },\n      {\n        \"zym_name\": \"电子\",\n        \"zym_song_count\": 0\n      },\n      {\n        \"zym_name\": \"怀旧\",\n        \"zym_song_count\": 2\n      }\n    ],\n    \"zym_commentTrend\": [\n      {\n        \"zym_day\": \"2026-12-03\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-04\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-05\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-06\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-07\",\n        \"zym_count\": 10\n      },\n      {\n        \"zym_day\": \"2026-12-08\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-09\",\n        \"zym_count\": 0\n      }\n    ],\n    \"zym_userTrend\": [\n      {\n        \"zym_day\": \"2026-12-03\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-04\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-05\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-06\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-07\",\n        \"zym_count\": 9\n      },\n      {\n        \"zym_day\": \"2026-12-08\",\n        \"zym_count\": 0\n      },\n      {\n        \"zym_day\": \"2026-12-09\",\n        \"zym_count\": 1\n      }\n    ]\n  }\n}",
+    "expected": 0,
+    "pass": true
+  },
+  {
+    "no": 12,
+    "title": "未登录拦截",
+    "desc": "不携带 token 调用后台新增接口，应返回 401",
+    "method": "POST",
+    "url": "http://localhost:8219/api/song",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "title": "未授权测试"
+    },
+    "status": 200,
+    "response": "{\n  \"code\": 401,\n  \"message\": \"登录已失效，请重新登录\",\n  \"data\": null\n}",
+    "expected": 401,
+    "pass": true
+  },
+  {
+    "no": 13,
+    "title": "删除用户（清理测试账号）",
+    "desc": "需携带 token，测试结束后清理注册的测试账号",
+    "method": "DELETE",
+    "url": "http://localhost:8219/api/user/17",
+    "headers": {
+      "Authorization": "Bearer eyJ1aWQiOjEsInJv…"
+    },
+    "body": null,
+    "status": 200,
+    "response": "{\n  \"code\": 0,\n  \"message\": \"删除成功\",\n  \"data\": {\n    \"zym_user_id\": 17\n  }\n}",
+    "expected": 0,
+    "pass": true
+  }
+]

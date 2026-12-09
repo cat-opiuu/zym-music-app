@@ -1,0 +1,523 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #f3f5fa;
+  color: #1b2333;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font-family: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+
+/* ============ 布局 ============ */
+.zym_admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============ 侧边栏 ============ */
+.zym_admin-side {
+  width: 236px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 20px;
+  background: linear-gradient(180deg, #111c31 0%, #17253f 62%, #1a2a49 100%);
+  color: #dbe4f5;
+}
+
+.zym_admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zym_admin-logo {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 11px;
+  background: #2f7bf6;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 42px;
+  text-align: center;
+}
+
+.zym_admin-brand-text { display: flex; flex-direction: column; gap: 3px; }
+.zym_admin-brand-text b { font-size: 16px; color: #ffffff; letter-spacing: 0.5px; }
+.zym_admin-brand-text span { font-size: 11px; color: #8ea2c4; letter-spacing: 0.6px; }
+
+.zym_admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.zym_admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 14px;
+  color: #aebbd4;
+  text-align: left;
+  transition: background 0.18s, color 0.18s;
+}
+
+.zym_admin-nav-item svg { width: 19px; height: 19px; flex: none; }
+
+.zym_admin-nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+
+.zym_admin-nav-item--on {
+  background: linear-gradient(90deg, #2f7bf6 0%, #4d8ff8 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(47, 123, 246, 0.35);
+}
+
+.zym_admin-side-tip {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.zym_admin-side-tip b { font-size: 12px; color: #dbe4f5; }
+.zym_admin-side-tip span { font-size: 11px; line-height: 1.6; color: #8597b7; }
+
+/* ============ 主区域 ============ */
+.zym_admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.zym_admin-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 28px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e8edf6;
+  backdrop-filter: blur(8px);
+}
+
+.zym_admin-top-title h1 { font-size: 20px; font-weight: 700; }
+.zym_admin-top-title p { margin-top: 3px; font-size: 12px; color: #8b96ab; }
+
+.zym_admin-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zym_admin-user {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #47536b;
+}
+
+.zym_admin-body {
+  padding: 24px 28px 40px;
+  width: 100%;
+  max-width: 1440px;
+}
+
+/* ============ 按钮 ============ */
+.zym_admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: filter 0.16s, background 0.16s, border-color 0.16s;
+}
+
+.zym_admin-btn:active { filter: brightness(0.95); }
+
+.zym_admin-btn--primary { background: #2f7bf6; color: #ffffff; box-shadow: 0 4px 10px rgba(47, 123, 246, 0.25); }
+.zym_admin-btn--primary:hover { background: #2469d8; }
+
+.zym_admin-btn--ghost { background: #ffffff; border-color: #dce3ef; color: #4a5570; }
+.zym_admin-btn--ghost:hover { border-color: #b9c7de; }
+
+.zym_admin-btn--danger { background: #fdecec; color: #d94848; border-color: #f7d3d3; }
+.zym_admin-btn--danger:hover { background: #fbdcdc; }
+
+.zym_admin-btn--text {
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: #2f7bf6;
+}
+
+.zym_admin-btn--text:hover { background: #eef4ff; }
+.zym_admin-btn--del { color: #d94848; }
+.zym_admin-btn--del:hover { background: #fdeeee; }
+
+/* ============ 仪表盘 ============ */
+.zym_admin-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zym_admin-stat {
+  position: relative;
+  padding: 18px 20px;
+  border: 1px solid #e8edf6;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 50, 90, 0.04);
+}
+
+.zym_admin-stat::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #2f7bf6;
+}
+
+.zym_admin-stat:nth-child(2)::after { background: #7c5cff; }
+.zym_admin-stat:nth-child(3)::after { background: #f2a33c; }
+.zym_admin-stat:nth-child(4)::after { background: #3fc08a; }
+.zym_admin-stat:nth-child(5)::after { background: #f26b8a; }
+
+.zym_admin-stat-label { display: block; font-size: 12px; color: #7d889e; }
+.zym_admin-stat b { display: block; margin: 8px 0 5px; font-size: 27px; font-weight: 700; letter-spacing: 0.5px; }
+.zym_admin-stat-sub { font-size: 11px; color: #a3adc0; }
+
+.zym_admin-grid-2 {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* ============ 卡片 ============ */
+.zym_admin-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid #e8edf6;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 50, 90, 0.04);
+}
+
+.zym_admin-grid-2 .zym_admin-card { margin-top: 0; }
+
+.zym_admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.zym_admin-card-head h2 { font-size: 15px; font-weight: 600; }
+
+.zym_admin-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #8b96ab;
+}
+
+.zym_admin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 6px;
+}
+
+.zym_admin-dot--blue { background: #2f7bf6; margin-left: 0; }
+.zym_admin-dot--orange { background: #f2a33c; }
+
+.zym_admin-chart { width: 100%; height: 250px; }
+.zym_admin-chart canvas { display: block; width: 100%; height: 100%; }
+
+/* ============ 表格 ============ */
+.zym_admin-table-wrap { width: 100%; overflow-x: auto; }
+
+.zym_admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.zym_admin-table th,
+.zym_admin-table td {
+  padding: 12px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eef2f8;
+  white-space: nowrap;
+}
+
+.zym_admin-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7d889e;
+  background: #f8fafd;
+}
+
+.zym_admin-table tbody tr:hover { background: #f8fbff; }
+
+.zym_admin-table td.zym_admin-td-title {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zym_admin-empty {
+  padding: 34px 0 !important;
+  text-align: center !important;
+  color: #a3adc0;
+  font-size: 13px;
+}
+
+.zym_admin-role {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.zym_admin-role--admin { background: #eaf1ff; color: #2f7bf6; }
+.zym_admin-role--user { background: #f1f3f7; color: #7d889e; }
+
+/* ============ 工具栏 ============ */
+.zym_admin-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.zym_admin-toolbar-space { flex: 1; }
+
+.zym_admin-input,
+.zym_admin-select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #dce3ef;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+  color: #1b2333;
+  outline: none;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.zym_admin-toolbar .zym_admin-input { width: 260px; }
+.zym_admin-toolbar .zym_admin-select { width: 150px; }
+
+.zym_admin-input:focus,
+.zym_admin-select:focus {
+  border-color: #2f7bf6;
+  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.12);
+}
+
+/* ============ 分页 ============ */
+.zym_admin-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: #7d889e;
+}
+
+.zym_admin-pager > span:first-child { margin-right: auto; }
+
+.zym_admin-page-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #dce3ef;
+  border-radius: 7px;
+  background: #ffffff;
+  font-size: 12px;
+  color: #4a5570;
+}
+
+.zym_admin-page-btn:disabled { color: #b9c2d4; background: #f7f9fc; cursor: not-allowed; }
+
+.zym_admin-page-now { color: #47536b; }
+
+/* ============ 弹窗 ============ */
+.zym_admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 20px 30px;
+  background: rgba(15, 23, 42, 0.5);
+  overflow-y: auto;
+}
+
+.zym_admin-modal--on { display: flex; }
+
+.zym_admin-dialog {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  animation: zym_admin_pop 0.18s ease;
+}
+
+@keyframes zym_admin_pop {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.zym_admin-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eef2f8;
+}
+
+.zym_admin-dialog-head h3 { font-size: 16px; font-weight: 600; }
+
+.zym_admin-dialog-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #98a3b8;
+}
+
+.zym_admin-dialog-close:hover { background: #f1f4fa; color: #47536b; }
+
+.zym_admin-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  padding: 20px 22px 6px;
+}
+
+.zym_admin-field { display: flex; flex-direction: column; gap: 6px; }
+.zym_admin-field--full { grid-column: 1 / -1; }
+.zym_admin-field > span { font-size: 12px; color: #6b768c; }
+.zym_admin-field em { color: #e25757; font-style: normal; }
+
+.zym_admin-field .zym_admin-input,
+.zym_admin-field .zym_admin-select { width: 100%; height: 38px; }
+
+.zym_admin-form-error {
+  min-height: 18px;
+  padding: 0 22px;
+  font-size: 12px;
+  color: #e25757;
+}
+
+.zym_admin-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 20px;
+}
+
+/* ============ 提示 ============ */
+.zym_admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 46px;
+  max-width: 78%;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: rgba(17, 28, 49, 0.9);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffffff;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.zym_admin-toast--on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============ 响应式 ============ */
+@media (max-width: 1120px) {
+  .zym_admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .zym_admin-grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 880px) {
+  .zym_admin-layout { flex-direction: column; }
+
+  .zym_admin-side {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+  }
+
+  .zym_admin-brand { padding: 0; border: 0; }
+  .zym_admin-brand-text span { display: none; }
+  .zym_admin-logo { width: 34px; height: 34px; font-size: 20px; line-height: 34px; }
+  .zym_admin-side-tip { display: none; }
+
+  .zym_admin-nav {
+    flex-direction: row;
+    margin: 0;
+    overflow-x: auto;
+  }
+
+  .zym_admin-nav-item { height: 38px; padding: 0 12px; white-space: nowrap; }
+
+  .zym_admin-top { padding: 14px 16px; flex-wrap: wrap; }
+  .zym_admin-body { padding: 16px 16px 32px; }
+  .zym_admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zym_admin-form { grid-template-columns: 1fr; }
+  .zym_admin-toolbar .zym_admin-input { width: 100%; }
+}

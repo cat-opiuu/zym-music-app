@@ -1,320 +1,191 @@
 <!DOCTYPE html>
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>赵予萌的《高级网页设计》课堂实践</title>
-  <style>
-    :root {
-      --bg1: #f5f7ff;
-      --bg2: #eef8ff;
-      --panel: rgba(255, 255, 255, 0.9);
-      --panel-strong: #ffffff;
-      --line: rgba(120, 135, 255, 0.2);
-      --text: #1f2940;
-      --muted: #68738d;
-      --primary: #5b6bff;
-      --primary-strong: #4052ea;
-      --secondary: #6ad7d1;
-      --accent: #ffb86c;
-      --shadow: 0 18px 45px rgba(53, 72, 160, 0.15);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(120, 140, 255, 0.18), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(106, 215, 209, 0.18), transparent 30%),
-        linear-gradient(135deg, var(--bg1), var(--bg2));
-    }
-
-    .page-shell {
-      width: min(1180px, calc(100% - 32px));
-      margin: 48px auto;
-      padding: 28px;
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 26px 22px 12px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(91, 107, 255, 0.1), rgba(106, 215, 209, 0.12));
-      border: 1px solid rgba(91, 107, 255, 0.12);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      color: var(--primary-strong);
-      background: rgba(91, 107, 255, 0.08);
-      border: 1px solid rgba(91, 107, 255, 0.18);
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-      letter-spacing: 0.02em;
-    }
-
-    .content {
-      display: grid;
-      gap: 24px;
-      margin-top: 28px;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 10px 25px rgba(58, 71, 111, 0.04);
-    }
-
-    .panel h2 {
-      margin: 0 0 18px;
-      font-size: 1.5rem;
-      letter-spacing: 0.04em;
-    }
-
-    .module-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .module-card {
-      position: relative;
-      flex: 1 1 260px;
-      min-height: 200px;
-      padding: 24px 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(135deg, #ffffff, #f6f8ff);
-      border: 1px solid rgba(91, 107, 255, 0.12);
-      border-radius: 18px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-    }
-
-    .module-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto auto 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-    }
-
-    .module-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 28px rgba(94, 110, 255, 0.14);
-      border-color: rgba(91, 107, 255, 0.24);
-    }
-
-    .module-card .tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(91, 107, 255, 0.12), rgba(106, 215, 209, 0.18));
-      color: var(--primary-strong);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .module-card h3 {
-      margin: 18px 0 10px;
-      font-size: 1.5rem;
-    }
-
-    .module-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 0.98rem;
-    }
-
-    .module-card.coming-soon {
-      opacity: 0.82;
-      background: linear-gradient(135deg, #fffdf8, #fff7f2);
-    }
-
-    .module-card.coming-soon::before {
-      background: linear-gradient(90deg, var(--accent), #ffdd9a);
-    }
-
-    .module-card.coming-soon .tag {
-      background: linear-gradient(135deg, rgba(255, 184, 108, 0.18), rgba(255, 221, 154, 0.2));
-      color: #a66b12;
-    }
-
-    .links-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .links-list li {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: rgba(244, 247, 255, 0.9);
-      overflow: hidden;
-    }
-
-    .links-list a {
-      display: block;
-      padding: 18px 18px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .links-list a:hover {
-      background: linear-gradient(135deg, rgba(91, 107, 255, 0.08), rgba(106, 215, 209, 0.1));
-      transform: translateX(2px);
-    }
-
-    .prompt-box {
-      background: linear-gradient(135deg, rgba(91, 107, 255, 0.06), rgba(106, 215, 209, 0.06));
-      border: 1px solid rgba(91, 107, 255, 0.14);
-      border-radius: 16px;
-      padding: 18px 20px;
-    }
-
-    blockquote {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.85;
-      color: var(--text);
-    }
-
-    .meta {
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      letter-spacing: 0.04em;
-    }
-
-    @media (max-width: 640px) {
-      .page-shell {
-        width: min(100% - 18px, 1180px);
-        padding: 18px;
-        margin: 18px auto;
-      }
-
-      .hero,
-      .panel {
-        border-radius: 18px;
-      }
-
-      h1 {
-        font-size: 2rem;
-      }
-
-      .module-card {
-        min-height: 170px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>推荐 - 音乐</title>
+  <link rel="stylesheet" href="css/zym_index.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="hero">
-      <div class="badge">Advanced Web Design</div>
-      <h1>赵予萌的《高级网页设计》课堂实践</h1>
-      <p class="subtitle">课堂目录与页面案例导航，持续更新中。</p>
+  <div class="zym_page">
+
+    <!-- 顶部导航 -->
+    <header class="zym_topbar">
+      <nav class="zym_tabs">
+        <a href="#" class="zym_tab zym_tab--active">推荐</a>
+        <a href="#" class="zym_tab">乐库</a>
+        <a href="#" class="zym_tab">听书</a>
+        <a href="#" class="zym_tab">儿童</a>
+        <a href="#" class="zym_tab">福利</a>
+        <a href="#" class="zym_tab zym_tab--font">A</a>
+        <a href="menu.html" class="zym_menu-btn" aria-label="菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- 搜索栏 -->
+      <div class="zym_searchbar">
+        <a href="list.html" class="zym_search">
+          <svg class="zym_search-logo" viewBox="0 0 24 24">
+            <rect width="24" height="24" rx="7" fill="#1f8fff"/>
+            <ellipse cx="12" cy="14.2" rx="5.6" ry="5.8" fill="#ffffff"/>
+            <ellipse cx="12" cy="9.2" rx="3.4" ry="3" fill="#ffffff"/>
+            <circle cx="10.7" cy="9.1" r="0.7" fill="#16232f"/>
+            <circle cx="13.3" cy="9.1" r="0.7" fill="#16232f"/>
+            <path d="M11 10.6h2l-1 1.2z" fill="#f7b23b"/>
+          </svg>
+          <span class="zym_search-text">《我好想你》为何被雪藏五年</span>
+          <svg class="zym_search-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9"/>
+            <path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9"/>
+            <path d="M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15"/>
+            <path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/>
+          </svg>
+        </a>
+        <button type="button" class="zym_identify" aria-label="听歌识曲">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M10 16.2V9.4l5.2-1.3v6.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8.7" cy="16.2" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="13.9" cy="14.2" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <main class="content">
-      <section class="panel">
-        <h2>课堂目录</h2>
-        <div class="module-grid">
-          <a class="module-card" href="./cat.html">
-            <span class="tag">01</span>
-            <div>
-              <h3>Flex复习</h3>
-              <p>导航栏、三栏布局、响应式卡片与侧边栏结构实战演练。</p>
-            </div>
-          </a>
+    <!-- 登录提示 -->
+    <div class="zym_login">
+      <span class="zym_avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="8.6" r="3.6"/>
+          <path d="M5 19.2c1.4-3.2 4-4.9 7-4.9s5.6 1.7 7 4.9"/>
+        </svg>
+      </span>
+      <a href="login.html" class="zym_login-text">立即登录，畅享精准推荐</a>
+      <a href="register.html" class="zym_login-register">注册</a>
+      <a href="#" class="zym_booking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="4" y="5.5" width="16" height="14" rx="2.5"/>
+          <path d="M4 10h16M8.5 4v3M15.5 4v3"/>
+        </svg>
+        <span>2026年报名预约</span>
+        <svg class="zym_booking-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
 
-          <a class="module-card" href="./svg005.html">
-            <span class="tag">02</span>
-            <div>
-              <h3>字体图标</h3>
-              <p>SVG 图标与图标切换效果的展示与交互练习。</p>
-            </div>
-          </a>
+    <!-- 推荐入口卡片（JS 渲染） -->
+    <section class="zym_tiles" id="zym_tiles"></section>
 
-          <div class="module-card coming-soon">
-            <span class="tag">03</span>
-            <div>
-              <h3>其余模块</h3>
-              <p>后续课程内容将继续补充，欢迎持续关注课堂更新。</p>
-            </div>
+    <!-- 精选好歌 -->
+    <section class="zym_section">
+      <div class="zym_section-head">
+        <h2 class="zym_section-title">「精选好歌随心听」</h2>
+        <button type="button" class="zym_free-btn">
+          <svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 2l7 4-7 4z"/></svg>
+          免费听
+        </button>
+        <button type="button" class="zym_more" aria-label="更多">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="zym_song-list" id="zym_song_list"></ul>
+    </section>
+
+    <!-- 专属听歌推荐卡 -->
+    <section class="zym_section">
+      <h2 class="zym_custom-title">设置专属听歌推荐卡</h2>
+      <div class="zym_custom-card">
+        <div class="zym_custom-head">
+          <h3>选择你想听的歌手</h3>
+          <a href="#" class="zym_custom-more">
+            更多
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M9 6l6 6-6 6"/>
+            </svg>
+          </a>
+        </div>
+        <div class="zym_custom-row">
+          <img class="zym_custom-cover" src="images/zym_cover_4.svg" alt="">
+          <div class="zym_custom-info">
+            <div class="zym_custom-name">我好想你（苏打绿版）</div>
+            <div class="zym_custom-artist">苏打绿</div>
+          </div>
+          <div class="zym_custom-actions">
+            <button type="button" class="zym_icon-btn zym_custom-like" aria-label="收藏">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 20s-7-4.4-7-9.3C5 7.8 6.8 6 9.2 6c1.4 0 2.4.7 2.8 1.5C12.4 6.7 13.4 6 14.8 6 17.2 6 19 7.8 19 10.7 19 15.6 12 20 12 20z"/>
+              </svg>
+            </button>
+            <a href="detail.html" class="zym_icon-btn" aria-label="播放">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.4v13.2L18 12z"/></svg>
+            </a>
+            <button type="button" class="zym_icon-btn" aria-label="播放列表">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 7h2M4 12h2M4 17h2M9 7h11M9 12h11M9 17h11"/>
+              </svg>
+            </button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="panel">
-        <h2>本目录中的网页链接</h2>
-        <ul class="links-list">
-          <li><a href="./cat.html">Flex复习 - cat.html</a></li>
-          <li><a href="./svg005.html">字体图标 - svg005.html</a></li>
-          <li><a href="./font/demo_index.html">字体图标演示页 - font/demo_index.html</a></li>
-        </ul>
-      </section>
+    <!-- 关于酷狗音乐入口 -->
+    <div class="zym_about-entry">
+      <a href="ai.html">AI 聊天</a>
+      <span class="zym_about-entry-sep">·</span>
+      <a href="about.html">关于酷狗音乐</a>
+      <span class="zym_about-entry-sep">·</span>
+      <a href="admin.html">后台管理</a>
+    </div>
 
-      <section class="panel">
-        <h2>本提示词</h2>
-        <div class="prompt-box">
-          <blockquote>
-            创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为赵予萌的《高级网页设计》课堂实践，美化页面，课堂目录中包含flex复习、字体图标、其余模块后续在增加。页面中包括本提示词。
-          </blockquote>
-        </div>
-        <div class="meta">更新日期：2026-09-11</div>
-      </section>
-    </main>
+    <!-- 底部标签栏 -->
+    <nav class="zym_tabbar">
+      <a href="#" class="zym_tabbar-item zym_tabbar-item--active">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/>
+          <path d="M9.2 7.5v9M9.2 12l4.8-4.5M9.2 12l4.8 4.5" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>首页</span>
+      </a>
+      <a href="#" class="zym_tabbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <rect x="3.2" y="5" width="17.6" height="11.6" rx="2"/>
+          <path d="M8.5 20h7M12 16.6V20"/>
+          <path d="M10.4 8.6l3.8 2.2-3.8 2.2z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>直播</span>
+      </a>
+      <a href="#" class="zym_tabbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M12 3.2l8.2 6.1L12 21.2 3.8 9.3z"/>
+          <path d="M8.6 9.6l3.4 4 3.4-4" stroke-linecap="round"/>
+        </svg>
+        <span>会员</span>
+      </a>
+      <a href="#" class="zym_tabbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.6"/>
+          <path d="M9 7.4l3 3.8 3-3.8M12 11.2v6M9.4 13.2h5.2M9.4 15.2h5.2"/>
+        </svg>
+        <span>赚钱</span>
+      </a>
+      <a href="profile.html" class="zym_tabbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="8.4" r="3.6"/>
+          <path d="M4.8 19.6c1.5-3.4 4.1-5.1 7.2-5.1s5.7 1.7 7.2 5.1"/>
+        </svg>
+        <span>我的</span>
+      </a>
+    </nav>
+
   </div>
+  <script src="js/zym_index.js"></script>
 </body>
 </html>

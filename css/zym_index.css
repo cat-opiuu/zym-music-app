@@ -1,0 +1,606 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #f2f2f2;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+}
+
+.zym_page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  background: #ffffff;
+  padding-bottom: 72px;
+  overflow-x: hidden;
+}
+
+/* ============ 顶部导航 ============ */
+.zym_topbar { padding: 8px 16px 0; }
+
+.zym_tabs {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  height: 42px;
+}
+
+.zym_tab {
+  font-size: 15px;
+  color: #1a1a1a;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.zym_tab--active {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.zym_tab--font {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2b2b2b;
+  line-height: 1.1;
+}
+
+.zym_menu-btn {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #111;
+  cursor: pointer;
+}
+
+.zym_menu-btn svg { width: 24px; height: 24px; }
+
+/* 搜索栏 */
+.zym_searchbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.zym_search {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border-radius: 19px;
+  background: #f2f3f5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px 0 5px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.zym_search-logo { width: 26px; height: 26px; flex: none; }
+
+.zym_search-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zym_search-scan { width: 19px; height: 19px; flex: none; color: #7a7a7a; }
+
+.zym_identify {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #111;
+  cursor: pointer;
+}
+
+.zym_identify svg { width: 26px; height: 26px; }
+
+/* ============ 登录提示 ============ */
+.zym_login {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 16px 10px;
+}
+
+.zym_avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c7c7c7;
+  flex: none;
+}
+
+.zym_avatar svg { width: 17px; height: 17px; }
+
+.zym_login-text { font-size: 15px; font-weight: 700; color: #111; text-decoration: none; }
+
+.zym_login-register {
+  padding: 2px 8px;
+  border: 1px solid rgba(47, 123, 246, 0.45);
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #2f7bf6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.zym_booking {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #555;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.zym_booking > svg:first-child { width: 13px; height: 13px; }
+
+.zym_booking-arrow { width: 11px; height: 11px; color: #999; }
+
+/* ============ 推荐入口卡片 ============ */
+.zym_tiles {
+  display: grid;
+  grid-template-columns: repeat(3, min(172px, 44vw));
+  grid-auto-rows: 140px;
+  gap: 10px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.zym_tiles::-webkit-scrollbar { display: none; }
+
+.zym_tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 12px 14px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.zym_tile:nth-child(1) { grid-area: 1 / 1; }
+.zym_tile:nth-child(2) { grid-area: 1 / 2; }
+.zym_tile:nth-child(3) { grid-area: 1 / 3; }
+
+.zym_tile-title {
+  position: relative;
+  z-index: 2;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.zym_tile-sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  font-size: 11.5px;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.zym_tile-art {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* 猜你喜欢 */
+.zym_tile--guess {
+  background: linear-gradient(168deg, #8fb2dd 0%, #a6aed2 36%, #d9c1c0 72%, #e9d2c2 100%);
+}
+
+.zym_tile-art--guess {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 72%;
+  object-fit: cover;
+  object-position: bottom center;
+  opacity: 0.95;
+}
+
+/* 每日推荐 */
+.zym_tile--daily {
+  background: linear-gradient(172deg, #9db9da 0%, #b6c6dd 46%, #cbd6e5 100%);
+}
+
+.zym_tile-art--daily {
+  left: 26%;
+  right: 10%;
+  top: 40%;
+  bottom: 6%;
+  border-radius: 5px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(30, 20, 25, 0.28);
+}
+
+/* 排行榜 */
+.zym_tile--rank {
+  background: linear-gradient(152deg, #f8b964 0%, #f19c3f 55%, #e88a2f 100%);
+}
+
+.zym_tile-art--rank {
+  right: 9px;
+  bottom: 9px;
+  width: 64%;
+  height: 58%;
+  object-fit: fill;
+  filter: drop-shadow(0 3px 6px rgba(160, 90, 20, 0.2));
+}
+
+/* 私人FM */
+.zym_tile--fm {
+  background: linear-gradient(150deg, #a6dec5 0%, #63bd97 58%, #47a781 100%);
+}
+
+.zym_tile-art--fm {
+  right: 8px;
+  bottom: 8px;
+  width: 58%;
+  height: 56%;
+  object-fit: contain;
+}
+
+/* 歌单广场 */
+.zym_tile--plaza {
+  background: linear-gradient(150deg, #c3baf0 0%, #998be0 58%, #8272d4 100%);
+}
+
+.zym_tile-art--plaza {
+  right: 6px;
+  bottom: 4px;
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+/* 分类 */
+.zym_tile--cate {
+  background: linear-gradient(165deg, #dcebfb 0%, #b9d3f2 62%, #a6c4ea 100%);
+}
+
+.zym_tile--cate .zym_tile-title {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(40, 80, 130, 0.35);
+}
+
+.zym_tile-art--cate {
+  right: 2px;
+  bottom: 0;
+  width: 68%;
+  height: 64%;
+  object-fit: contain;
+}
+
+/* ============ 精选好歌 ============ */
+.zym_section { padding: 16px 16px 0; }
+
+.zym_section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zym_section-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #111;
+}
+
+.zym_free-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 10px 0 8px;
+  border-radius: 12px;
+  background: #f3f3f5;
+  border: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+}
+
+.zym_free-btn svg { width: 8px; height: 8px; }
+
+.zym_more {
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.zym_more svg { width: 16px; height: 16px; }
+
+/* 歌曲列表 */
+.zym_song-list { list-style: none; margin-top: 14px; }
+
+.zym_song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.zym_song-cover {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  flex: none;
+  object-fit: cover;
+}
+
+.zym_song-main { flex: 1; min-width: 0; }
+
+.zym_song-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zym_song-tag {
+  flex: none;
+  font-size: 11px;
+  font-weight: 400;
+  color: #9a9a9a;
+  background: #f4f4f5;
+  border-radius: 3px;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+.zym_song-artist {
+  margin-top: 7px;
+  font-size: 11.5px;
+  color: #a3a3a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zym_song-like {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #cfcfcf;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.zym_song-like svg { width: 23px; height: 23px; }
+
+.zym_song-like--active { color: #ff3d3d; }
+
+/* ============ 专属听歌推荐卡 ============ */
+.zym_custom-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  margin-top: 22px;
+}
+
+.zym_custom-card {
+  margin-top: 14px;
+  background: #f7f7f8;
+  border-radius: 14px;
+  padding: 15px 14px 13px;
+}
+
+.zym_custom-head { display: flex; align-items: center; }
+
+.zym_custom-head h3 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #111;
+}
+
+.zym_custom-more {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: #8a8a8a;
+  text-decoration: none;
+}
+
+.zym_custom-more svg { width: 12px; height: 12px; }
+
+.zym_custom-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.zym_custom-cover {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  flex: none;
+  object-fit: cover;
+}
+
+.zym_custom-info { flex: 1; min-width: 0; }
+
+.zym_custom-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zym_custom-artist {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #9b9b9b;
+}
+
+.zym_custom-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #111;
+}
+
+.zym_icon-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.zym_icon-btn svg { width: 22px; height: 22px; }
+
+.zym_custom-like { color: #111; }
+.zym_custom-like.zym_song-like--active { color: #ff3d3d; }
+
+/* ============ 底部标签栏 ============ */
+.zym_tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 56px;
+  background: #ffffff;
+  border-top: 1px solid #f1f1f1;
+  display: flex;
+  z-index: 50;
+}
+
+.zym_tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  color: #3a3a3a;
+  text-decoration: none;
+}
+
+.zym_tabbar-item svg { width: 22px; height: 22px; }
+
+.zym_tabbar-item--active { color: #1d7ff0; }
+
+/* ============ 关于酷狗音乐入口 ============ */
+.zym_about-entry {
+  margin: 18px 0 10px;
+  text-align: center;
+}
+
+.zym_about-entry a {
+  display: inline-block;
+  font-size: 12px;
+  color: #9a9ea6;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.zym_about-entry a:hover {
+  color: #2f6df4;
+}
+
+.zym_about-entry a:active {
+  transform: scale(0.94);
+}
+
+/* 从子页面返回首页时，高亮刚才进入的入口 */
+.zym_about-entry-link--back {
+  color: #2f6df4 !important;
+  animation: zym_entry_flash 1.6s ease;
+}
+
+@keyframes zym_entry_flash {
+  0%, 100% { text-shadow: none; }
+  25% { text-shadow: 0 0 10px rgba(47, 109, 244, 0.55); }
+  60% { text-shadow: 0 0 4px rgba(47, 109, 244, 0.2); }
+}
+
+/* 返回首页时的淡入效果 */
+.zym_page--back-in {
+  animation: zym_index_back_in 0.3s ease-out;
+}
+
+@keyframes zym_index_back_in {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.zym_about-entry-sep {
+  margin: 0 6px;
+  font-size: 12px;
+  color: #c3c7cf;
+}

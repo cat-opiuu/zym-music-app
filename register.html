@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>注册 - 音乐</title>
+  <link rel="stylesheet" href="css/zym_register.css">
+</head>
+<body>
+  <div class="zym_register-stage">
+    <div class="zym_register-page">
+
+      <!-- 返回登录 -->
+      <a href="login.html" class="zym_register-back" aria-label="返回登录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4.5L7.5 12l7.5 7.5"/>
+        </svg>
+      </a>
+
+      <!-- 品牌 -->
+      <div class="zym_register-brand">
+        <span class="zym_register-k">K</span>
+        <span class="zym_register-name">酷狗音乐</span>
+      </div>
+
+      <div class="zym_register-card">
+        <h1 class="zym_register-title">创建账号</h1>
+        <p class="zym_register-sub">注册成功后自动登录，畅享精准推荐</p>
+
+        <form class="zym_register-form" id="zym_register_form" novalidate>
+          <label class="zym_register-field">
+            <span class="zym_register-label">用户名</span>
+            <input type="text" id="zym_register_username" class="zym_register-input" maxlength="16" placeholder="4-16 位，字母开头，可含数字和下划线" autocomplete="username">
+          </label>
+
+          <label class="zym_register-field">
+            <span class="zym_register-label">手机号</span>
+            <input type="tel" id="zym_register_phone" class="zym_register-input" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel">
+          </label>
+
+          <label class="zym_register-field">
+            <span class="zym_register-label">邮箱 <em>选填</em></span>
+            <input type="email" id="zym_register_email" class="zym_register-input" maxlength="100" placeholder="用于找回密码" autocomplete="email">
+          </label>
+
+          <label class="zym_register-field">
+            <span class="zym_register-label">密码</span>
+            <input type="password" id="zym_register_pwd" class="zym_register-input" maxlength="20" placeholder="6-20 位密码" autocomplete="new-password">
+          </label>
+
+          <label class="zym_register-field">
+            <span class="zym_register-label">确认密码</span>
+            <input type="password" id="zym_register_confirm" class="zym_register-input" maxlength="20" placeholder="请再次输入密码" autocomplete="new-password">
+          </label>
+
+          <p class="zym_register-error" id="zym_register_error"></p>
+
+          <div class="zym_register-agree">
+            <span class="zym_register-check" id="zym_register_check" role="checkbox" aria-checked="false" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 12.5l4.6 4.6L19.5 6.6"/>
+              </svg>
+            </span>
+            <p class="zym_register-agree-text">
+              我已阅读并同意
+              <a href="#" class="zym_register-policy">用户协议</a>、
+              <a href="#" class="zym_register-policy">隐私政策</a>
+            </p>
+          </div>
+
+          <button type="submit" class="zym_register-submit" id="zym_register_submit">注册并登录</button>
+
+          <p class="zym_register-switch">已有账号？<a href="login.html">去登录</a></p>
+        </form>
+      </div>
+
+      <div class="zym_register-toast" id="zym_register_toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="js/zym_register.js"></script>
+</body>
+</html>

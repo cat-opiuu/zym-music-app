@@ -1,0 +1,240 @@
+/* 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 舞台：与登录页同一套渐变背景 */
+.zym_register-stage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(180deg, #dbe8fd 0%, #e6f0fe 22%, #f4faff 46%, #ffffff 70%) no-repeat, #ffffff;
+}
+
+.zym_register-page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 34px 28px 44px;
+}
+
+/* ============ 返回 ============ */
+.zym_register-back {
+  position: absolute;
+  left: 26px;
+  top: 30px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  text-decoration: none;
+  z-index: 3;
+}
+
+.zym_register-back svg { width: 25px; height: 25px; }
+
+/* ============ 品牌 ============ */
+.zym_register-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.zym_register-k {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #2f7bf6;
+  color: #ffffff;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 44px;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+.zym_register-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2f7bf6;
+  letter-spacing: 1px;
+}
+
+/* ============ 表单卡片 ============ */
+.zym_register-card {
+  margin-top: 28px;
+  padding: 24px 22px 24px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(47, 123, 246, 0.08);
+  box-shadow: 0 12px 44px rgba(47, 123, 246, 0.12);
+}
+
+.zym_register-title {
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.zym_register-sub {
+  margin-top: 7px;
+  font-size: 13px;
+  color: #9a9a9a;
+  text-align: center;
+}
+
+.zym_register-form { margin-top: 18px; }
+
+.zym_register-field {
+  display: block;
+  margin-top: 13px;
+}
+
+.zym_register-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #8a8a8a;
+}
+
+.zym_register-label em {
+  font-style: normal;
+  color: #b8b8b8;
+}
+
+.zym_register-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f5f6f8;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.zym_register-input::placeholder { color: #b5b5b5; font-size: 13px; }
+
+.zym_register-input:focus {
+  background: #ffffff;
+  border-color: #2f7bf6;
+  box-shadow: 0 0 0 3px rgba(47, 123, 246, 0.12);
+}
+
+.zym_register-error {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #f04e4e;
+}
+
+/* ============ 协议 ============ */
+.zym_register-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.zym_register-check {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid #c9c9c9;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.zym_register-check svg { width: 13px; height: 13px; opacity: 0; transition: opacity 0.18s; }
+
+.zym_register-check--on { background: #2f7bf6; border-color: #2f7bf6; }
+
+.zym_register-check--on svg { opacity: 1; }
+
+.zym_register-agree--shake { animation: zym_register_shake 0.36s ease; }
+
+@keyframes zym_register_shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+.zym_register-agree-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #6b6b6b;
+}
+
+.zym_register-policy { color: #2f7bf6; text-decoration: none; }
+
+/* ============ 提交 ============ */
+.zym_register-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 25px;
+  background: #2f7bf6;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.zym_register-submit:active { background: #2469d8; }
+
+.zym_register-submit:disabled { background: #9dbef9; cursor: default; }
+
+.zym_register-switch {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+.zym_register-switch a { color: #2f7bf6; text-decoration: none; }
+
+/* ============ 轻提示 ============ */
+.zym_register-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  max-width: 76%;
+  padding: 9px 16px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.78);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffffff;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.zym_register-toast--on { opacity: 1; transform: translate(-50%, 0); }

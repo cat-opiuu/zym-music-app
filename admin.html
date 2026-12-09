@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<!-- 姓名：赵予萌 | 学号：24002120219 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 酷狗音乐</title>
+  <link rel="stylesheet" href="css/zym_admin.css">
+</head>
+<body>
+  <div class="zym_admin-layout">
+
+    <!-- 侧边栏 -->
+    <aside class="zym_admin-side">
+      <div class="zym_admin-brand">
+        <span class="zym_admin-logo">K</span>
+        <div class="zym_admin-brand-text">
+          <b>酷狗音乐</b>
+          <span>后台管理系统</span>
+        </div>
+      </div>
+
+      <nav class="zym_admin-nav" id="zym_admin_nav">
+        <button type="button" class="zym_admin-nav-item zym_admin-nav-item--on" data-zym-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="7.4" height="7.4" rx="1.6"/>
+            <rect x="13.1" y="3.5" width="7.4" height="7.4" rx="1.6"/>
+            <rect x="3.5" y="13.1" width="7.4" height="7.4" rx="1.6"/>
+            <rect x="13.1" y="13.1" width="7.4" height="7.4" rx="1.6"/>
+          </svg>
+          仪表盘
+        </button>
+        <button type="button" class="zym_admin-nav-item" data-zym-view="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9.2" cy="8" r="3.4"/>
+            <path d="M3.2 19.4c1.3-3.1 3.5-4.6 6-4.6s4.7 1.5 6 4.6"/>
+            <path d="M16 5.2a3.2 3.2 0 0 1 0 5.9M17.6 14.6c1.6.5 2.8 1.8 3.4 3.6"/>
+          </svg>
+          用户管理
+        </button>
+        <button type="button" class="zym_admin-nav-item" data-zym-view="songs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18.2V6.4l10-1.9v11.8"/>
+            <ellipse cx="6.4" cy="18.4" rx="2.6" ry="2.2"/>
+            <ellipse cx="16.4" cy="16.6" rx="2.6" ry="2.2"/>
+          </svg>
+          歌曲管理
+        </button>
+        <button type="button" class="zym_admin-nav-item" data-zym-view="categories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.4h7.2l1.8 2.2H20V19H4z"/>
+            <path d="M4 10.4h16"/>
+          </svg>
+          分类管理
+        </button>
+      </nav>
+
+      <div class="zym_admin-side-tip">
+        <b>课程设计</b>
+        <span>数据来自 MySQL · 接口端口 8219</span>
+      </div>
+    </aside>
+
+    <!-- 主区域 -->
+    <div class="zym_admin-main">
+      <header class="zym_admin-top">
+        <div class="zym_admin-top-title">
+          <h1 id="zym_admin_title">数据概览</h1>
+          <p id="zym_admin_subtitle">仪表盘 · 平台运营数据一览</p>
+        </div>
+        <div class="zym_admin-top-actions">
+          <a href="index.html" class="zym_admin-btn zym_admin-btn--ghost">返回前台</a>
+          <span class="zym_admin-user" id="zym_admin_user">管理员</span>
+          <button type="button" class="zym_admin-btn zym_admin-btn--danger" id="zym_admin_logout">退出登录</button>
+        </div>
+      </header>
+
+      <main class="zym_admin-body">
+
+        <!-- ============ 仪表盘 ============ -->
+        <section class="zym_admin-view" data-zym-view="dashboard">
+          <div class="zym_admin-stats">
+            <div class="zym_admin-stat">
+              <span class="zym_admin-stat-label">用户总数</span>
+              <b id="zym_admin_stat_user">0</b>
+              <span class="zym_admin-stat-sub">注册用户</span>
+            </div>
+            <div class="zym_admin-stat">
+              <span class="zym_admin-stat-label">歌曲总数</span>
+              <b id="zym_admin_stat_song">0</b>
+              <span class="zym_admin-stat-sub">曲库歌曲</span>
+            </div>
+            <div class="zym_admin-stat">
+              <span class="zym_admin-stat-label">分类总数</span>
+              <b id="zym_admin_stat_category">0</b>
+              <span class="zym_admin-stat-sub">歌曲分类</span>
+            </div>
+            <div class="zym_admin-stat">
+              <span class="zym_admin-stat-label">评论总数</span>
+              <b id="zym_admin_stat_comment">0</b>
+              <span class="zym_admin-stat-sub">用户评论</span>
+            </div>
+            <div class="zym_admin-stat">
+              <span class="zym_admin-stat-label">累计播放</span>
+              <b id="zym_admin_stat_play">0</b>
+              <span class="zym_admin-stat-sub">全部歌曲</span>
+            </div>
+          </div>
+
+          <div class="zym_admin-grid-2">
+            <section class="zym_admin-card">
+              <div class="zym_admin-card-head">
+                <h2>近 7 日趋势</h2>
+                <span class="zym_admin-legend">
+                  <i class="zym_admin-dot zym_admin-dot--blue"></i>新增用户
+                  <i class="zym_admin-dot zym_admin-dot--orange"></i>新增评论
+                </span>
+              </div>
+              <div class="zym_admin-chart">
+                <canvas id="zym_admin_trend_canvas"></canvas>
+              </div>
+            </section>
+
+            <section class="zym_admin-card">
+              <div class="zym_admin-card-head">
+                <h2>分类歌曲分布</h2>
+                <span class="zym_admin-legend">各分类歌曲数量</span>
+              </div>
+              <div class="zym_admin-chart">
+                <canvas id="zym_admin_category_canvas"></canvas>
+              </div>
+            </section>
+          </div>
+
+          <section class="zym_admin-card">
+            <div class="zym_admin-card-head">
+              <h2>热门歌曲 TOP 5</h2>
+              <span class="zym_admin-legend">按播放量排序</span>
+            </div>
+            <div class="zym_admin-table-wrap">
+              <table class="zym_admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:70px">排名</th>
+                    <th>歌曲</th>
+                    <th>歌手</th>
+                    <th style="width:120px">播放量</th>
+                  </tr>
+                </thead>
+                <tbody id="zym_admin_top_rows">
+                  <tr><td colspan="4" class="zym_admin-empty">加载中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============ 用户管理 ============ -->
+        <section class="zym_admin-view" data-zym-view="users" hidden>
+          <section class="zym_admin-card">
+            <div class="zym_admin-toolbar">
+              <input type="text" class="zym_admin-input" id="zym_admin_user_keyword" placeholder="搜索用户名 / 昵称 / 手机号 / 邮箱" maxlength="50">
+              <button type="button" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_user_search">搜索</button>
+              <button type="button" class="zym_admin-btn zym_admin-btn--ghost" id="zym_admin_user_reset">重置</button>
+              <span class="zym_admin-toolbar-space"></span>
+              <button type="button" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_user_add">+ 新增用户</button>
+            </div>
+
+            <div class="zym_admin-table-wrap">
+              <table class="zym_admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:64px">ID</th>
+                    <th>用户名</th>
+                    <th>昵称</th>
+                    <th>手机号</th>
+                    <th>邮箱</th>
+                    <th style="width:90px">角色</th>
+                    <th style="width:170px">注册时间</th>
+                    <th style="width:130px">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="zym_admin_user_rows">
+                  <tr><td colspan="8" class="zym_admin-empty">加载中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="zym_admin-pager">
+              <span id="zym_admin_user_total">共 0 条</span>
+              <button type="button" class="zym_admin-page-btn" id="zym_admin_user_prev">上一页</button>
+              <span class="zym_admin-page-now" id="zym_admin_user_page">1 / 1</span>
+              <button type="button" class="zym_admin-page-btn" id="zym_admin_user_next">下一页</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============ 歌曲管理 ============ -->
+        <section class="zym_admin-view" data-zym-view="songs" hidden>
+          <section class="zym_admin-card">
+            <div class="zym_admin-toolbar">
+              <input type="text" class="zym_admin-input" id="zym_admin_song_keyword" placeholder="搜索歌名 / 歌手 / 专辑" maxlength="50">
+              <select class="zym_admin-select" id="zym_admin_song_category">
+                <option value="">全部分类</option>
+              </select>
+              <button type="button" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_song_search">搜索</button>
+              <button type="button" class="zym_admin-btn zym_admin-btn--ghost" id="zym_admin_song_reset">重置</button>
+              <span class="zym_admin-toolbar-space"></span>
+              <button type="button" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_song_add">+ 新增歌曲</button>
+            </div>
+
+            <div class="zym_admin-table-wrap">
+              <table class="zym_admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:64px">ID</th>
+                    <th>歌名</th>
+                    <th>歌手</th>
+                    <th>专辑</th>
+                    <th style="width:110px">分类</th>
+                    <th style="width:100px">播放量</th>
+                    <th style="width:170px">入库时间</th>
+                    <th style="width:130px">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="zym_admin_song_rows">
+                  <tr><td colspan="8" class="zym_admin-empty">加载中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="zym_admin-pager">
+              <span id="zym_admin_song_total">共 0 条</span>
+              <button type="button" class="zym_admin-page-btn" id="zym_admin_song_prev">上一页</button>
+              <span class="zym_admin-page-now" id="zym_admin_song_page">1 / 1</span>
+              <button type="button" class="zym_admin-page-btn" id="zym_admin_song_next">下一页</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- ============ 分类管理 ============ -->
+        <section class="zym_admin-view" data-zym-view="categories" hidden>
+          <section class="zym_admin-card">
+            <div class="zym_admin-toolbar">
+              <input type="text" class="zym_admin-input" id="zym_admin_category_keyword" placeholder="搜索分类名称" maxlength="50">
+              <button type="button" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_category_search">搜索</button>
+              <button type="button" class="zym_admin-btn zym_admin-btn--ghost" id="zym_admin_category_reset">重置</button>
+              <span class="zym_admin-toolbar-space"></span>
+              <button type="button" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_category_add">+ 新增分类</button>
+            </div>
+
+            <div class="zym_admin-table-wrap">
+              <table class="zym_admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:64px">ID</th>
+                    <th>分类名称</th>
+                    <th style="width:100px">排序</th>
+                    <th style="width:110px">歌曲数</th>
+                    <th style="width:170px">创建时间</th>
+                    <th style="width:130px">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="zym_admin_category_rows">
+                  <tr><td colspan="6" class="zym_admin-empty">加载中…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="zym_admin-pager">
+              <span id="zym_admin_category_total">共 0 条</span>
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 弹窗 -->
+  <div class="zym_admin-modal" id="zym_admin_modal" aria-hidden="true">
+    <div class="zym_admin-dialog" role="dialog" aria-modal="true">
+      <header class="zym_admin-dialog-head">
+        <h3 id="zym_admin_modal_title">编辑</h3>
+        <button type="button" class="zym_admin-dialog-close" id="zym_admin_modal_close" aria-label="关闭">×</button>
+      </header>
+      <form id="zym_admin_form" novalidate>
+        <div class="zym_admin-form" id="zym_admin_fields"></div>
+        <p class="zym_admin-form-error" id="zym_admin_form_error"></p>
+        <footer class="zym_admin-dialog-foot">
+          <button type="button" class="zym_admin-btn zym_admin-btn--ghost" id="zym_admin_cancel">取消</button>
+          <button type="submit" class="zym_admin-btn zym_admin-btn--primary" id="zym_admin_save">保存</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="zym_admin-toast" id="zym_admin_toast" role="status" aria-live="polite"></div>
+
+  <script src="js/zym_admin.js"></script>
+</body>
+</html>

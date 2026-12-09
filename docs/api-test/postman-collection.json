@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "zym_music 音乐项目接口",
+    "description": "赵予萌 24002120219 音乐项目接口集合。先执行「04 用户登录」，把返回的 token 填入集合变量 token，再执行需要登录的接口。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8219" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 歌曲列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/song/list?page=1&size=10", "host": ["{{baseUrl}}"], "path": ["api", "song", "list"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "10" }] }
+      }
+    },
+    {
+      "name": "02 歌曲详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/song/detail/2", "host": ["{{baseUrl}}"], "path": ["api", "song", "detail", "2"] }
+      }
+    },
+    {
+      "name": "03 歌曲搜索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/song/search?kw=周杰伦&page=1&size=10", "host": ["{{baseUrl}}"], "path": ["api", "song", "search"], "query": [{ "key": "kw", "value": "周杰伦" }, { "key": "page", "value": "1" }, { "key": "size", "value": "10" }] }
+      }
+    },
+    {
+      "name": "04 用户登录",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"123456\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/user/login", "host": ["{{baseUrl}}"], "path": ["api", "user", "login"] }
+      }
+    },
+    {
+      "name": "05 用户注册",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"zymtest001\",\n  \"phone\": \"13900000001\",\n  \"password\": \"123456\",\n  \"nickname\": \"接口测试用户\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/user/register", "host": ["{{baseUrl}}"], "path": ["api", "user", "register"] }
+      }
+    },
+    {
+      "name": "06 分类列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/category/list", "host": ["{{baseUrl}}"], "path": ["api", "category", "list"] }
+      }
+    },
+    {
+      "name": "07 评论列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/comment/list?songId=4&page=1&size=10", "host": ["{{baseUrl}}"], "path": ["api", "comment", "list"], "query": [{ "key": "songId", "value": "4" }, { "key": "page", "value": "1" }, { "key": "size", "value": "10" }] }
+      }
+    },
+    {
+      "name": "08 新增歌曲（后台）",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"接口测试歌曲\",\n  \"artist\": \"测试歌手\",\n  \"album\": \"测试专辑\",\n  \"duration\": 200,\n  \"categoryId\": 1\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/song", "host": ["{{baseUrl}}"], "path": ["api", "song"] }
+      }
+    },
+    {
+      "name": "09 修改歌曲（后台）",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"接口测试歌曲（已修改）\",\n  \"artist\": \"测试歌手\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/song/11", "host": ["{{baseUrl}}"], "path": ["api", "song", "11"] }
+      }
+    },
+    {
+      "name": "10 删除歌曲（后台）",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/song/11", "host": ["{{baseUrl}}"], "path": ["api", "song", "11"] }
+      }
+    },
+    {
+      "name": "11 仪表盘统计",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/stats/overview", "host": ["{{baseUrl}}"], "path": ["api", "stats", "overview"] }
+      }
+    },
+    {
+      "name": "12 未登录拦截（预期 401）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"未授权测试\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": { "raw": "{{baseUrl}}/api/song", "host": ["{{baseUrl}}"], "path": ["api", "song"] }
+      }
+    },
+    {
+      "name": "13 删除用户（后台）",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/user/9", "host": ["{{baseUrl}}"], "path": ["api", "user", "9"] }
+      }
+    }
+  ]
+}

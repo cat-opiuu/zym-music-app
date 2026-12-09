@@ -2,11 +2,11 @@
 
 ## 项目结构与技术栈
 
-- 前端：`frontend/` 目录
+- 前端：项目根目录（前后端分离，页面直接放在根目录）
   - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接
-  - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；`fonts/` 存放 iconfont 图标文件（如果有）
+  - 目录结构：根目录下建 `css/`、`js/`、`fonts/`、`images/`、`data/` 子目录；`fonts/` 存放 iconfont 图标文件（如果有）
 - 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格；所有接口以 `/api/` 为前缀，端口固定为 `8219`
-- 使用 `express.static` 托管 `frontend/` 静态资源目录
+- 使用 `express.static` 托管项目根目录静态资源，并屏蔽 `/backend` 路径
 - 后端通过 `cors` 中间件开放全部跨域访问，此配置仅用于课程作业
 - 后端依赖安装：预先将 npm 源切换为国内镜像
   ```
@@ -35,15 +35,15 @@
 - 统一 JSON 响应格式：
 
   ```json
-  { "code": 0, "msg": "提示信息", "data": {} }
+  { "code": 0, "message": "ok", "data": {} }
   ```
 
-  `code = 0` 表示成功，非 0 表示失败
+  `code = 0` 表示成功，非 0 表示失败；失败时 `data` 为 `null`
 
 ## 前端约定
 
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
-- 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
+- 新建 HTML 页面后，在 `index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
 - 能够使用 HTML5、CSS3 与原生 JavaScript（ES6+）独立完成不少于 8 个前台页面的设计与实现，页面结构完整、风格统一，达到企业基本视觉标准
 - 能够按照前后端分离思想设计数据结构与接口，使用 JSON + fetch/AJAX 完成数据驱动渲染，实现列表、详情、搜索等不少于 5 个接口的调用
 - 能够实现登录注册、登录态保持与鉴权拦截，完成不少于 3 个实体的后台 CRUD（数据库增删改查）、搜索、分页以及仪表盘图表
