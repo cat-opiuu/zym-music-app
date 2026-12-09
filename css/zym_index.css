@@ -20,7 +20,8 @@ body {
   min-height: 100vh;
   background: #ffffff;
   padding-bottom: 72px;
-  overflow-x: hidden;
+  /* 用 clip 代替 hidden，避免形成内部滚动容器，保证整页随窗口滚动 */
+  overflow-x: clip;
 }
 
 /* ============ 顶部导航 ============ */
@@ -72,10 +73,26 @@ body {
 
 /* 搜索栏 */
 .zym_searchbar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
   padding-top: 8px;
+}
+
+/* 搜索栏左侧 K 标识：点击进入 AI 助手页 */
+.zym_search-ai {
+  position: absolute;
+  left: 5px;
+  top: calc(50% + 4px);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  z-index: 2;
+  border-radius: 8px;
 }
 
 .zym_search {
@@ -87,7 +104,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 0 11px 0 5px;
+  padding: 0 11px 0 37px;
   color: inherit;
   text-decoration: none;
 }
